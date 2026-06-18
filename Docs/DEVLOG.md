@@ -36,9 +36,11 @@ Golden rule (from the kit): build the smallest fun playable soccer moment first.
   NOT via the graph DSL (its top-level is event/fn → AddEvent only; IMC mapping arrays don't round-trip
   through ObjectTools). Workaround: author logic as a DSL function, then place the input event + a
   CallFunction node and `connect_pins` them. → **The entire UE build pipeline, incl. input, is MCP-doable.**
-- **Limitations (confirmed by playtest):** fixed power; kicks the ball from ANY distance (no proximity
-  gate); no charge; no kick SFX (no audio assets in project).
-- **Next best step:** near-ball proximity gate (only kick when close) + hold-to-charge; then Phase 5 goal.
+- **Limitations:** fixed power; no charge yet; no kick SFX (no audio assets in project).
+- **Proximity gate ADDED + playtested:** `ShootBall` now kicks only balls within ~300 uu (~3 m) horizontally
+  (squared X/Y distance check); far clicks do nothing, ~2 m kicks. (`write_graph_dsl` confirmed to *replace*
+  a function body, not append.)
+- **Next best step:** hold-to-charge power; then Phase 5 goal scoring (uses `ResetBall`).
 
 ### 2026-06-18 (Phase 3 done) — BP_SoccerBall reset logic via MCP graph DSL
 

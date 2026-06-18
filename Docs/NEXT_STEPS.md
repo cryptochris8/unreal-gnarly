@@ -37,7 +37,7 @@ Work **one step at a time** and get Chris's approval before moving on. Check ite
 
 ## Phase 4 — Dribble and shoot
 - [ ] Dribble nudge on player-ball contact *(emergent physics already feels good; deliberate nudge optional)*.
-- [ ] 👉 Shoot input + **charge** — press-to-shoot WORKS & playtested (LMB → `ShootBall`, ~12 m/s forward via `BP_GN_PlayerCharacter`). TODO: near-ball proximity gate + hold-to-charge power.
+- [ ] 👉 Shoot input + **charge** — press-to-shoot + **near-ball gate** WORK & playtested (LMB → `ShootBall`, ~12 m/s forward, only within ~3 m). TODO: hold-to-charge power.
 - [x] Apply impulse in player direction *(`AddImpulse`, bVelChange; kick SFX deferred — no audio assets)*.
 
 ## Phase 5 — Goal scoring
