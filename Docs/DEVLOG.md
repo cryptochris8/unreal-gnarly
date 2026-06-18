@@ -20,6 +20,26 @@ Golden rule (from the kit): build the smallest fun playable soccer moment first.
 
 ## Entries
 
+### 2026-06-18 (Phase 3 cont.) — Promoted ball to BP_SoccerBall asset
+
+- **Task attempted:** Promote the placeholder to a reusable `BP_SoccerBall` Blueprint (Chris chose
+  BP_SoccerBall + reset logic). Reset logic NOT yet added — see next step.
+- **Files/assets changed:** new `/Game/GnarlyNutmeg/Blueprints/Ball/BP_SoccerBall`; LVL_TestArena
+  (placeholder `GN_SoccerBall` removed, `BP_SoccerBall` instance `GN_Ball` placed); OFPA actors updated.
+- **What worked (MCP-first):**
+  - `BlueprintTools.create` BP_SoccerBall parented to **StaticMeshActor** (workaround for no add-component
+    tool — it inherits `StaticMeshComponent0`).
+  - Configured the CDO component via `ObjectTools.set_properties`: `staticMesh=/Engine/BasicShapes/Sphere.Sphere`,
+    Movable, PhysicsActor, bSimulatePhysics, 2 kg, damping 0.5. Verified by read-back.
+  - `compile_blueprint` → placed `BP_SoccerBall` instance (`GN_Ball`, scale 0.36) at center; removed placeholder; saved.
+- **What broke:** none.
+- **Key learning:** to give an MCP-authored Blueprint a mesh without an add-component tool, **parent it to a
+  class that already has the component** (here StaticMeshActor) and set the inherited component on the CDO.
+- **Next best step:** reset logic via graph DSL — member var `SpawnLocation`; EventBeginPlay captures it;
+  `ResetBall` fn (teleport to spawn + zero linear/angular velocity); EventTick out-of-bounds (Z < floor →
+  ResetBall). Note: ball is wall-contained, so reset isn't yet functionally triggered (Phase 5 goal / Phase 2
+  input will call it). Have the DSL grammar; need `find_node_types`/`get_node_type_pins` for exact IDs.
+
 ### 2026-06-18 (Phase 3 start) — Kickable physics ball (GN_SoccerBall placeholder)
 
 - **Task attempted:** Add a kickable ball (Phase 3, smallest fun first). Chris chose ball + dribble next.
