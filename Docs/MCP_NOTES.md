@@ -34,6 +34,39 @@
 
 Alternative to `.mcp.json`: `claude mcp add --transport http unreal http://127.0.0.1:8000/mcp`
 
+## ⭐ Capability reality — how UE 5.8 MCP actually works (verified 2026-06-18)
+
+Investigated live against the running server (real `initialize` / `tools/list` / `call_tool`).
+
+- **Tools are exposed via "toolsets."** The MCP server surfaces whatever `UToolsetDefinition`
+  classes are registered in the **ToolsetRegistry**. Out of the box, only **`AgentSkillToolset`**
+  is registered (4 tools: list/get/create/update "AgentSkills" — instruction assets, *not* editor ops).
+- **The real capability toolsets ship as separate plugins** under
+  `Engine/Plugins/Experimental/Toolsets/`, **disabled by default**. Enabling a toolset plugin
+  registers its tools, which then appear via MCP after an editor restart. Available toolsets include:
+  `EditorToolset`, `PhysicsToolsets`, `NiagaraToolsets`, `UMGToolSet`, `GASToolsets`,
+  `GameplayTagsToolset`, `GameFeaturesToolset`, `StateTreeToolset`, `SemanticSearchToolset`,
+  `PCGToolset`, `MVVMToolset`, `DataRegistryToolset`, `AnimationAssistantToolset`,
+  `SlateInspectorToolset`, `PluginToolset`, `ConfigSettingsToolset`, `WorldConditionsToolset`,
+  `AIModuleToolset`, `ConversationToolset`, `DataflowAgent`, `AutomationTestToolset`.
+  **`AllToolsets`** is an aggregator that enables all of them (EditorOnly, Experimental).
+- **`EditorToolset`** (most relevant) exposes: `GetSelectedActors`, `SelectActors`, `GetVisibleActors`,
+  `FocusOnActors`, `GetCameraTransform`/`SetCameraTransform`, `CaptureViewport`/`CaptureEditorImage`
+  (screenshots), `ScreenCoordsToWorld`/`WorldPosToScreenCoords`, `GetContentBrowserPath`/`SetContentBrowserPath`,
+  `OpenEditorForAsset`/`GetOpenAssets`/`GetSelectedAssets`/`SelectAssets`, `SearchCVars`,
+  **`StartPIE`/`StopPIE`**.
+- **⚠️ No turnkey world-building tools.** The shipped toolsets do **not** include generic
+  "spawn actor into level", "create Blueprint", or "create material" tools. So the kit's assumption
+  that MCP would place actors / author Blueprints does **not** hold for stock UE 5.8.
+  → World-building must come from the **editor directly** and/or **Python editor scripting**
+  (`PythonScriptPlugin` is present; `unreal` Python API can spawn actors and create assets).
+- **Likely workflow:** *hybrid* — MCP for inspect / select / camera / **PIE control** / **screenshot capture**
+  (great for the clip goal) + domain config (Physics/Niagara/UMG/GameplayTags); **Python** for creating
+  the arena, ball, goal, and other assets; manual Blueprint graph work where needed.
+
+> Decision pending (see `Docs/NEXT_STEPS.md`): which toolset plugins to enable, and how much to
+> lean on Python vs manual editor for world-building.
+
 ## Planned MCP setup sequence (from the kit)
 
 1. **Install UE 5.8** and launch once to confirm it opens.
@@ -43,17 +76,21 @@ Alternative to `.mcp.json`: `claude mcp add --transport http unreal http://127.0
 5. **MCP usage preconditions** — only operate after: project is under Git, current level is saved, task is understood, and the operation is small + reversible.
 6. **Run the smoke test** (below).
 
-## First reversible smoke test — `MCP_Test_Cube`
+## First smoke test — REVISED (read-only, no spawn tool exists)
 
-Do this before any prototype work, to prove the connection is safe and reversible:
+The kit's original `MCP_Test_Cube` test assumed MCP could *place* an actor — but stock UE 5.8
+has no actor-spawn tool (see capability section above). Revised reversible smoke test using
+`EditorToolset` (requires that plugin enabled + editor restart):
 
-1. Read the open Unreal project state.
-2. List level actors.
-3. Create/place one simple cube named **`MCP_Test_Cube`**.
-4. Save the level.
-5. Delete the cube after confirming the test worked.
+1. `tools/list` → confirm `EditorToolset` tools are present.
+2. `GetVisibleActors` / `GetSelectedActors` — read the current level (no mutation).
+3. `GetCameraTransform`, then `SetCameraTransform` to nudge the view, then set it back (reversible).
+4. `CaptureViewport` — grab a screenshot (proves we can capture clips later).
+5. `StartPIE` then `StopPIE` — prove we can drive play-in-editor.
 
-If that works cleanly, proceed to the MVP phases (see `Docs/NEXT_STEPS.md`).
+All read-only or trivially reversible. If these work, the MCP control loop is proven; world-building
+then proceeds via Python/editor. (A true "spawn `MCP_Test_Cube`" test is only possible once we add
+a spawn capability via Python or a custom toolset.)
 
 ## Good MCP tasks (use it for these)
 
