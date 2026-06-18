@@ -31,8 +31,8 @@ Work **one step at a time** and get Chris's approval before moving on. Check ite
 - [ ] Add sprint; add basic soccer-facing camera feel; add reset input.
 
 ## Phase 3 — Ball
-- [ ] Create `BP_SoccerBall` with sphere mesh; enable physics.
-- [ ] Tune mass, damping, restitution, friction.
+- [ ] 👉 Create `BP_SoccerBall` with sphere mesh + physics. *(Done as placeholder `GN_SoccerBall` level sphere — Movable + SimulatePhysics + PhysicsActor, ~36 cm; promote to a reusable Blueprint asset next.)*
+- [x] Tune mass, damping *(start values: 2 kg, linear/angular damping 0.5; restitution/friction via physics material later)*.
 - [ ] Add ball reset + out-of-bounds reset.
 
 ## Phase 4 — Dribble and shoot

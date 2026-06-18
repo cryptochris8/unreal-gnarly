@@ -20,6 +20,25 @@ Golden rule (from the kit): build the smallest fun playable soccer moment first.
 
 ## Entries
 
+### 2026-06-18 (Phase 3 start) — Kickable physics ball (GN_SoccerBall placeholder)
+
+- **Task attempted:** Add a kickable ball (Phase 3, smallest fun first). Chris chose ball + dribble next.
+- **Files/assets changed:** LVL_TestArena + OFPA actors. Added `GN_SoccerBall` (level placeholder).
+- **What worked (MCP-first):**
+  - Spawned `/Engine/BasicShapes/Sphere` as `GN_SoccerBall` at pitch center (0,0,60), scale 0.36 (~36 cm).
+  - Enabled physics on its `StaticMeshComponent0` via `ObjectTools.set_properties`: `mobility=Movable`,
+    `bodyInstance.bSimulatePhysics=true`, `collisionProfileName=PhysicsActor`, `objectType=ECC_WorldDynamic`,
+    mass override 2 kg, linear/angular damping 0.5. Verified by read-back.
+  - Recipe: discover the physics property path via `list_properties` + `get_properties` first (camelCase
+    `bodyInstance` struct), then `set_properties` — worked first try. Reusable for future physics objects.
+- **What broke:** none. (`bodyInstance` defaults have `bLockTranslation/bLockRotation=true`, but dOFMode
+  "Default" = full 3D freedom, so the ball rolls; revisit only if it doesn't move in PIE.)
+- **Decision/limitation:** This is a **level-instance placeholder**, not yet `BP_SoccerBall`. BlueprintTools
+  has no "add component" tool and PrimitiveTools adds components to actor instances — so a proper
+  `BP_SoccerBall` (carrying reset/dribble logic) is the next increment.
+- **Next best step:** test in PIE (run into ball → rolls); promote to `BP_SoccerBall` + ball reset /
+  out-of-bounds reset (Phase 3); then dribble nudge + charge shot (Phase 4).
+
 ### 2026-06-18 (Phase 1 cont.) — Arena greybox built (cleared platforms + pitch)
 
 - **Task attempted:** Turn LVL_TestArena into a flat soccer pitch (Increment 2). Chris approved clearing
