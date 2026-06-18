@@ -3,16 +3,18 @@
 Ordered backlog mirroring the kit's rebuild order and MVP phases (Phase 0 → Phase 9).
 Work **one step at a time** and get Chris's approval before moving on. Check items off as done.
 
-> **Current blocker:** UE 5.8 is not installed and no Unreal MCP is connected. The first
-> actionable items are manual installs only Chris can do.
+> **Current state:** UE 5.8.0 installed, `GnarlyNutmegUE_MCP1` project created and open.
+> Remaining Phase 0 blocker: the Unreal MCP plugin isn't enabled and Claude Code isn't
+> connected to it yet — that's the next gate before any build work.
 
 ## Phase 0 — Project initialization
-- [ ] 👉 **NEXT:** Install Unreal Engine 5.8 (Epic Games Launcher), launch once to confirm.
-- [ ] Create UE 5.8 **Third Person Blueprint** project named `GnarlyNutmegUE_MCP_Prototype` (Starter Content on, Raytracing off).
-- [ ] Initialize Git repository in the project root.
-- [ ] Create folder structure under `Content/GnarlyNutmeg`.
-- [ ] Confirm `Docs/DEVLOG.md` is being kept (already seeded).
-- [ ] Enable the official Unreal MCP plugin; reconnect Claude Code from project root.
+- [x] Install Unreal Engine 5.8 (resolved `II-E1003` VC++ runtime issue — see `Docs/BUILD_NOTES.md`).
+- [x] Create UE 5.8 **Third Person Blueprint** project `GnarlyNutmegUE_MCP1` (Starter Content on, Raytracing off).
+- [x] Git repository initialized at repo root `C:\Users\chris\Unreal-Gnarly`.
+- [x] Scaffold reconciled: docs/CLAUDE.md/kit at repo root; project nested in `GnarlyNutmegUE_MCP1/`.
+- [ ] 👉 **NEXT (Chris, in editor):** Enable the official Unreal MCP plugin (Edit > Plugins → search `MCP` / `Model Context Protocol`), restart the editor.
+- [ ] Reconnect Claude Code so it can see the Unreal MCP tools.
+- [ ] Create folder structure under `GnarlyNutmegUE_MCP1/Content/GnarlyNutmeg` (in-editor / via MCP).
 - [ ] Run the reversible `MCP_Test_Cube` smoke test (see `Docs/MCP_NOTES.md`).
 
 ## Phase 1 — Arena

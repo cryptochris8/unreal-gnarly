@@ -20,6 +20,23 @@ Golden rule (from the kit): build the smallest fun playable soccer moment first.
 
 ## Entries
 
+### 2026-06-18 — UE 5.8 installed, project created, scaffold reconciled
+
+- **Task attempted:** Get UE 5.8 installed and a real project created, then reconcile the pre-install scaffold around it.
+- **Files/assets changed:**
+  - Resolved Epic `II-E1003` install error (root cause: outdated VC++ runtime). Upgraded VC++ x64 redist `14.44.35211` → `14.50.35719` via UE's bundled `vc_redist.x64.exe`.
+  - Project created in-editor: `GnarlyNutmegUE_MCP1` (Third Person / Blueprint / Starter Content on / Raytracing off) at `GnarlyNutmegUE_MCP1/`.
+  - Retired the empty root-level `Content/` + `Config/` placeholder scaffold; moved its planned-asset map to `Docs/CONTENT_STRUCTURE_PLAN.md`.
+  - Updated `CLAUDE.md`, `BUILD_NOTES.md`, `NEXT_STEPS.md` to the real project name/path and current state.
+- **What worked:**
+  - Engine extracted fully; editor launches and runs (verified responding, window titled `GnarlyNutmegUE_MCP1 - Unreal Editor`).
+  - `II-E1003` was cosmetic (failed prereq step), not a broken engine — no reinstall needed.
+- **What broke (and was fixed):**
+  - `II-E1003` at 100% + VC++ "outdated" warning → fixed by installing the bundled redist (see `BUILD_NOTES.md` troubleshooting log).
+  - "Launch did nothing" → just slow cold first-launch (shader compile + asset scan).
+- **Note:** An abandoned first-attempt project folder `GnarlyNutmegUE_MCP/` (~133 MB) remains at repo root — pending Chris's OK to delete.
+- **Next best step:** In the editor, enable the Unreal MCP plugin (Edit > Plugins), restart, reconnect Claude Code, then run the `MCP_Test_Cube` smoke test. Paste `Docs/BOOTSTRAP_HANDOFF_PROMPT.md` once connected.
+
 ### 2026-06-17 — Project scaffolding + docs
 
 - **Task attempted:** Review the starter kit and scaffold the bare project structure, Docs, and CLAUDE.md for the Gnarly Nutmeg Unreal experiment.

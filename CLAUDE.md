@@ -4,17 +4,18 @@ Persistent project memory. Read this before acting. Full detail lives in `gnarly
 
 ## 1. Project
 
-Experimental **Unreal Engine 5.8 + MCP** arcade-soccer **vertical slice** of **Gnarly Nutmeg**, an original arcade soccer concept previously explored in Hytopia and Roblox. This is a **fresh rebuild, NOT a port** — we recreate the smallest fun moment in UE, not every prior feature. Recommended project name: **`GnarlyNutmegUE_MCP_Prototype`**. Owner: **Chris Campbell** (Athlete Domains / AppalachAI Studios). It is a proof-of-work to test whether Claude Code + Unreal MCP accelerate UE dev and whether the game feels better in Unreal.
+Experimental **Unreal Engine 5.8 + MCP** arcade-soccer **vertical slice** of **Gnarly Nutmeg**, an original arcade soccer concept previously explored in Hytopia and Roblox. This is a **fresh rebuild, NOT a port** — we recreate the smallest fun moment in UE, not every prior feature. Project name (as created): **`GnarlyNutmegUE_MCP1`** (the intended `_Prototype` suffix hit UE's name-length limit). The `.uproject` lives at **`GnarlyNutmegUE_MCP1/GnarlyNutmegUE_MCP1.uproject`** inside this repo root. Owner: **Chris Campbell** (Athlete Domains / AppalachAI Studios). It is a proof-of-work to test whether Claude Code + Unreal MCP accelerate UE dev and whether the game feels better in Unreal.
 
 ## 2. Golden rule
 
 **Build the smallest fun playable soccer moment first. Do not over-engineer.**
 
-## 3. Current state (honest, as of 2026-06-17)
+## 3. Current state (honest, as of 2026-06-18)
 
-- UE 5.8 **not installed yet**; **no `.uproject` exists**.
-- **No Unreal MCP server connected.** A Roblox MCP server is present but is **unrelated** to this project — do not use it here.
-- Only scaffolding + Docs created so far (2026-06-17). Treat all MCP setup as experimental/unstable; verify against current Epic docs.
+- UE **5.8.0 installed** (CL 55116800). VC++ runtime upgraded to **14.50.35719** (the missing redist caused install error `II-E1003` — now resolved; see `Docs/BUILD_NOTES.md`).
+- Project **created and open**: `GnarlyNutmegUE_MCP1` (Third Person, Blueprint, Starter Content on, Raytracing off). Default UE third-person content is present; **no Gnarly Nutmeg game assets exist yet**.
+- **Unreal MCP plugin NOT yet enabled; Claude Code not yet connected to Unreal MCP.** A Roblox MCP server is present but is **unrelated** to this project — do not use it here.
+- Repo root = `C:\Users\chris\Unreal-Gnarly` (git here, CLAUDE.md + Docs + kit here). Treat all MCP setup as experimental/unstable; verify against current Epic docs.
 
 ## 4. MVP scope (the only thing that matters now)
 
@@ -79,8 +80,8 @@ Bad names to avoid: `NewBlueprint3`, `test2_final`, `copy_of_goal_REALFINAL`.
 
 ## 9. Where things live
 
-- All game content under **`Content/GnarlyNutmeg/`** (subfolders: `Blueprints/{Characters,Ball,Goals,Arena,Gameplay,UI}`, `Maps`, `Materials`, `Meshes`, `Audio`, `VFX`, `Data`, `Input`, `Prototypes`).
-- **`Docs/`** at project root: `DEVLOG.md`, `BUILD_NOTES.md`, `MCP_NOTES.md`, `MARKETING_CLIPS.md`, `BUGS.md`, `NEXT_STEPS.md`.
+- All game content under **`GnarlyNutmegUE_MCP1/Content/GnarlyNutmeg/`** (subfolders: `Blueprints/{Characters,Ball,Goals,Arena,Gameplay,UI}`, `Maps`, `Materials`, `Meshes`, `Audio`, `VFX`, `Data`, `Input`, `Prototypes`). These UE folders get created **in-editor / via MCP** during Phase 1 — see `Docs/CONTENT_STRUCTURE_PLAN.md` for the planned asset-per-folder map.
+- **`Docs/`** at repo root: `DEVLOG.md`, `BUILD_NOTES.md`, `MCP_NOTES.md`, `MARKETING_CLIPS.md`, `BUGS.md`, `NEXT_STEPS.md`, `METHOD_unreal_mcp_game_dev.md`, `BOOTSTRAP_HANDOFF_PROMPT.md`, `CONTENT_STRUCTURE_PLAN.md`.
 
 Planned asset list:
 - `BP_GN_PlayerCharacter`, `BP_SoccerBall`, `BP_GoalTrigger`, `BP_ArenaBoundary`, `BP_DefenderDummy`
