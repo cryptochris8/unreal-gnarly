@@ -8,31 +8,25 @@ Experimental **Unreal Engine 5.8 + MCP** arcade-soccer **vertical slice** of **G
 
 ## 2. Golden rule
 
-**Build the smallest fun playable soccer moment first. Do not over-engineer.**
+**Build the full core arcade-soccer match in playable milestones, using the two proven prior games as the blueprint (`Docs/GAME_BLUEPRINT.md`). Keep it always playable; tune by playtest. Defer the live-service meta (§5). Don't over-build into broken breadth.**
 
 ## 3. Current state (honest, as of 2026-06-18)
 
 - UE **5.8.0 installed** (CL 55116800). VC++ runtime upgraded to **14.50.35719** (the missing redist caused install error `II-E1003` — now resolved; see `Docs/BUILD_NOTES.md`).
-- Project **created and open**: `GnarlyNutmegUE_MCP1` (Third Person, Blueprint, Starter Content on, Raytracing off). Default UE third-person content is present; **no Gnarly Nutmeg game assets exist yet**.
+- Project **created and open**: `GnarlyNutmegUE_MCP1` (Third Person, Blueprint, **Starter Content NOT installed** — only LevelPrototyping greybox + engine BasicShapes; no audio/VFX assets, Raytracing off). **Core assets now exist (M0 done):** `LVL_TestArena` (greybox pitch), `BP_SoccerBall` (physics + `ResetBall`), `BP_GN_PlayerCharacter` (controlled dribble + press-to-shoot). Playable: move → dribble → shoot. 9 commits.
 - **Unreal MCP plugin ENABLED** (Epic `ModelContextProtocol`, Experimental). Streamable-HTTP server at **`http://127.0.0.1:8000/mcp`** (port 8000, path `/mcp`). Does **not** auto-start — start via console `ModelContextProtocol.StartServer` or Editor Prefs → *Model Context Protocol* → *Auto Start Server*. Project `.mcp.json` registers it as server `unreal`; **restart Claude Code** to load it.
 - **`AllToolsets` enabled** in `.uproject` → exposes the full MCP toolset suite after editor restart. **Verified live 2026-06-18:** `list_toolsets` returns ~50 toolsets — the Python **`editor_toolset.*`** family (`SceneTools`, `AssetTools`, `BlueprintTools`, `MaterialTools`, `StaticMeshTools`, `PrimitiveTools`, `ObjectTools`, …) **plus** the C++ `EditorToolset` (selection/camera/PIE/screenshots) and domain suites (Physics, Niagara, UMG, GAS, Sequencer, …). **MCP CAN build the world here:** `SceneTools.add_to_scene_from_class` / `add_to_scene_from_asset` spawn actors, `remove_from_scene` deletes them. **Actor spawn→delete round-trip proven** (2026-06-18). Asset-creation tools (Blueprint/material/mesh/data-table, Niagara/UMG/Sequencer editing) are exposed but not yet exercised.
 - **Workflow = MCP-first world-building** (updated 2026-06-18 after verifying spawn/create are exposed; supersedes the earlier "Hybrid because MCP can't build the world" premise): build arena/ball/goal/assets via the **MCP `editor_toolset.*` tools** where one exists; fall back to **Unreal Python editor scripting** only for operations MCP lacks; use **MCP** to inspect, run PIE, and capture clips; manual editor + Claude guidance for Blueprint *graph* logic and feel-tuning. See `Docs/MCP_NOTES.md` for the full capability map.
 - A Roblox MCP server is present but is **unrelated** to this project — do not use it here.
 - Repo root = `C:\Users\chris\Unreal-Gnarly` (git here, CLAUDE.md + Docs + kit here). Treat all MCP setup as experimental/unstable; verify against current Epic docs.
 
-## 4. MVP scope (the only thing that matters now)
+## 4. Scope — full core game (blueprint-driven)
 
-Core loop: **spawn → run to ball → dribble → nutmeg past defender → charge shot → score → feedback → reset.**
+**Decided 2026-06-18:** build the **full core arcade-soccer match** from the two proven prior games, in playable milestones; **defer the live-service meta** (§5). The complete design + proven tuning values live in **`Docs/GAME_BLUEPRINT.md`**; the milestone plan + status in **`Docs/NEXT_STEPS.md`**.
 
-The 8 MVP items:
-1. Third-person player movement + sprint + soccer-facing camera.
-2. Physics soccer ball (nudge/dribble, reset, out-of-bounds reset).
-3. Small arena: turf, boundary walls, one goal, player start, ball spawn.
-4. Dribble nudge on ball contact.
-5. Charge-and-release shot impulse.
-6. Goal trigger detects ball, increments score, plays feedback, resets ball.
-7. Simple nutmeg move (impulse + player burst + style points + VFX/audio).
-8. HUD: score, style bonus, shot charge, GNARLY!/GOAL! popups.
+Core loop: **spawn → sprint to ball → dribble → nutmeg past defender → charge shot → score → feedback → reset.**
+
+Core systems (all in scope — see blueprint for proven params): player movement + **sprint/stamina**; physics ball; **controlled dribble** (feedforward); **charge-and-release shot**; **pass**; **tackle**; **header**; **nutmeg + skill moves**; **role-based AI + difficulty tiers**; **match clock / halves / kickoff**; **goals + celebration**; **set pieces + penalties**; **HUD**; **dynamic camera**; **stadium + crowd + commentary**. Milestones: **M1** match loop · **M2** AI · **M3** nutmeg/skills/set-pieces · **M4** presentation.
 
 ## 5. Hard guardrails (DO NOT)
 
@@ -117,6 +111,8 @@ Open the project, press Play, and within **30 seconds**: move, dribble, nutmeg, 
 
 ## 13. Pointers
 
-- Full detail: **`gnarly-nutmeg-unreal-mcp-claude-kit/`** (do not modify the kit).
-- Reusable methodology: **`Docs/METHOD_unreal_mcp_game_dev.md`** (being created separately).
-- Live backlog: **`Docs/NEXT_STEPS.md`**.
+- **Game design + proven tuning (master reference): `Docs/GAME_BLUEPRINT.md`.**
+- **Proven prior games (design baseline, READ-ONLY — never modify):** Hytopia `C:\Users\chris\Hytopia-games\Gnarley` (TypeScript), Roblox `C:\Users\chris\Roblox-gnarly-nutmeg` (Luau).
+- Live backlog / milestones: **`Docs/NEXT_STEPS.md`**.
+- Full kit detail: **`gnarly-nutmeg-unreal-mcp-claude-kit/`** (do not modify the kit).
+- Reusable methodology: **`Docs/METHOD_unreal_mcp_game_dev.md`**.

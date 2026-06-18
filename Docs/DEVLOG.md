@@ -20,6 +20,25 @@ Golden rule (from the kit): build the smallest fun playable soccer moment first.
 
 ## Entries
 
+### 2026-06-18 (Pivot) — Researched the 2 prior games; switched to blueprint-driven full-core build
+
+- **Task:** Chris asked whether the Hytopia + Roblox Gnarly Nutmeg projects could be a baseline — not just
+  for physics, but to design the WHOLE game and build broadly off proven models.
+- **What worked:**
+  - Confirmed NO code carried over (fresh rebuild; no TS/Lua in this repo). Our physics had been heuristic.
+  - Researched both projects with **2 parallel agents** → full physics/gameplay/AI extraction (cited, units).
+  - Synthesized **`Docs/GAME_BLUEPRINT.md`**: the entire core game designed from both proven builds
+    (movement, ball, dribble, shot, pass, tackle, header, nutmeg+skills, AI roles+difficulty, match clock,
+    goals, set pieces/penalties, camera, HUD, stadium, commentary) — proven params → UE cm + build/defer tags.
+  - **Validation:** our `DribbleControl` (feedforward + P-control) is the *exact* algorithm the shipped Roblox
+    build uses. Biggest gap: our shot ≈1.5× sprint; proven games ≈6× → must raise.
+- **Scope decision (Chris):** "Full core game, defer the live-service meta." Re-scoped `NEXT_STEPS.md` to
+  4 playable milestones (M1 match loop → M2 AI → M3 nutmeg/skills/set-pieces → M4 presentation). Updated
+  CLAUDE.md §2/§3/§4/§13. Deferred: leaderboards/cosmetics/tournaments/accounts/progression/online/audio-pipelines/etc.
+- **Cadence change:** build in bigger batches; check in at milestone boundaries, not every tweak.
+- **Next best step:** M1 — ball tune + dribble upgrade + sprint/stamina + hold-to-charge shot + pass +
+  goal scoring + match clock + HUD.
+
 ### 2026-06-18 (Phase 4) — Controlled dribble (ball stays at the player's feet)
 
 - **Task attempted:** Make the ball stay with the player when moving (controlled dribble). Before this,

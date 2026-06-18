@@ -1,68 +1,65 @@
-# NEXT_STEPS — Approve-one-at-a-time backlog
+# NEXT_STEPS — Milestone roadmap (blueprint-driven)
 
-Ordered backlog mirroring the kit's rebuild order and MVP phases (Phase 0 → Phase 9).
-Work **one step at a time** and get Chris's approval before moving on. Check items off as done.
+Build the **full core game** from the proven Hytopia + Roblox models (see `Docs/GAME_BLUEPRINT.md`),
+in broad **playable milestones**; **defer the live-service meta**. Work in big batches, check in at
+milestone boundaries (not every tweak). Refine by playtest.
 
-> **Current state:** UE 5.8.0 installed, `GnarlyNutmegUE_MCP1` open, **Unreal MCP plugin enabled
-> and connected** (`http://127.0.0.1:8000/mcp`). AllToolsets verified live (~50 toolsets); actor
-> spawn→delete round-trip proven (2026-06-18). Phase 0 essentially complete — ready for Phase 1.
+> **Scope decision (2026-06-18):** "Full core game, defer the meta." Supersedes the old Phase 0–9
+> smallest-slice plan. Tuning values come from `Docs/GAME_BLUEPRINT.md` (translated from the two prior games).
 
-## Phase 0 — Project initialization
-- [x] Install Unreal Engine 5.8 (resolved `II-E1003` VC++ runtime issue — see `Docs/BUILD_NOTES.md`).
-- [x] Create UE 5.8 **Third Person Blueprint** project `GnarlyNutmegUE_MCP1` (Starter Content on, Raytracing off).
-- [x] Git repository initialized at repo root `C:\Users\chris\Unreal-Gnarly`.
-- [x] Scaffold reconciled: docs/CLAUDE.md/kit at repo root; project nested in `GnarlyNutmegUE_MCP1/`.
-- [x] Enable the official Unreal MCP plugin (Epic `ModelContextProtocol`). Endpoint `http://127.0.0.1:8000/mcp`. MCP server verified live (initialize + tools/list OK).
-- [x] **Decisions (2026-06-18):** enable **AllToolsets** (full experimental suite). Workflow updated to **MCP-first world-building** (Python as fallback) after verifying MCP can spawn/create — supersedes the earlier "Hybrid because MCP can't build the world" premise. `AllToolsets` added to `.uproject`.
-- [x] Editor restarted with `AllToolsets` loaded; MCP server running. `list_toolsets` confirmed live (~50 toolsets: EditorToolset, editor_toolset.*, Physics, Niagara, UMG, GAS, Sequencer, …).
-- [x] Claude Code restarted / connected — `unreal` MCP tools visible and responding.
-- [x] **Smoke test PASSED** — actor spawn→delete round-trip via `SceneTools` (see `Docs/MCP_NOTES.md` results log). MCP world-building loop proven.
-- [ ] (Optional) Enable **Python Editor Script Plugin** — only needed for the Python *fallback* path.
-- [x] Create folder structure under `GnarlyNutmegUE_MCP1/Content/GnarlyNutmeg` (14 folders via MCP `AssetTools.create_folder`, 2026-06-18).
-
-## Phase 1 — Arena
-- [x] Create level `LVL_TestArena` (duplicated from `Lvl_ThirdPerson` via MCP → `/Game/GnarlyNutmeg/Maps/`; World Partition; lit + playable).
-- [x] Add flat turf field, boundary walls, one goal *(greybox via MCP: `GN_TurfField`, `GN_Wall_*`×4, `GN_Goal_*` posts+crossbar; cleared 54 template platforms)*.
-- [ ] 👉 Add ball spawn point + basic greybox materials (green turf / distinct walls+goal) so it reads as a pitch. *(PlayerStart inherited from base level.)*
-- [x] Add simple lighting, sky/background, camera-friendly composition. *(Inherited: DirectionalLight/SkyLight/SkyAtmosphere/fog/cloud/PPV.)*
-
-## Phase 2 — Player
-- [ ] Use Third Person character as placeholder; tune movement speed.
-- [ ] Add sprint; add basic soccer-facing camera feel; add reset input.
-
-## Phase 3 — Ball
-- [x] Create `BP_SoccerBall` with sphere mesh + physics *(parented to StaticMeshActor; instance `GN_Ball` placed at center; placeholder removed)*.
-- [x] Tune mass, damping *(start values: 2 kg, linear/angular damping 0.5; restitution/friction via physics material later)*.
-- [x] Add ball reset + out-of-bounds reset *(MCP graph DSL: `SpawnLocation` var + BeginPlay capture + `ResetBall` fn (teleport + zero velocity) + Tick Z<-300 safety net; compiles clean. Reusable `ResetBall` API for Phase 5.)*
-
-## Phase 4 — Dribble and shoot
-- [x] Controlled dribble *(`DribbleControl` on Tick — ball rides ~0.8 m ahead, keeps pace at run speed via velocity feedforward; playtested + tuned)*.
-- [ ] 👉 Shoot input + **charge** — press-to-shoot + **near-ball gate** WORK & playtested (LMB → `ShootBall`, ~12 m/s forward, only within ~3 m). TODO: hold-to-charge power.
-- [x] Apply impulse in player direction *(`AddImpulse`, bVelChange; kick SFX deferred — no audio assets)*.
-
-## Phase 5 — Goal scoring
-- [ ] Create goal collision volume; detect ball crossing goal line.
-- [ ] Increment score; trigger crowd sound + goal VFX placeholder; reset ball after delay.
-
-## Phase 6 — Nutmeg move (fake-fun first)
-- [ ] Add defender dummy/cone actor + nutmeg input.
-- [ ] If ball + defender in range, apply forward ball impulse + slight player boost.
-- [ ] Add style points, visual streak/popup, cooldown.
-
-## Phase 7 — UI
-- [ ] Create `WBP_HUD`: show score, style bonus, shot charge.
-- [ ] Add "GNARLY!" pop-up on nutmeg and "GOAL!" pop-up on score.
-
-## Phase 8 — Polish pass
-- [ ] Camera shake + brief slow-mo on goal.
-- [ ] Better turf material, goal net placeholder, crowd ambience, stadium lights, title screen placeholder.
-
-## Phase 9 — Capture-ready version
-- [ ] Clean level start; "Press R to Reset" text; make scoring obvious.
-- [ ] Record a 15-30 second clip.
-- [ ] Save clip ideas to `Docs/MARKETING_CLIPS.md`.
+> **Current state:** UE 5.8 + MCP connected (whole build pipeline incl. input proven via MCP).
+> Playable now: move → controlled dribble → press-to-shoot (near-ball gate). 9 commits.
 
 ---
 
-**Definition of done:** Chris opens the project, presses Play, and within 30 seconds can
-move → dribble → nutmeg → shoot → score → see feedback → record a short clip.
+## M0 — Foundation ✅ DONE
+- [x] UE 5.8 + MCP connected; capability model corrected (MCP can build the world, incl. Blueprint logic + input).
+- [x] `LVL_TestArena` greybox (turf, 4 walls, goal); content folder structure.
+- [x] `BP_SoccerBall` (sphere + physics) + `ResetBall` (teleport + zero velocity, OOB safety).
+- [x] `BP_GN_PlayerCharacter` (child of ThirdPerson char); game mode repointed.
+- [x] Controlled dribble (`DribbleControl`, feedforward + P-control; playtested/tuned).
+- [x] Press-to-shoot (`ShootBall`, ~12 m/s forward, near-ball gate; playtested).
+
+## M1 — Full open-play match loop 👉 NEXT
+- [ ] **Ball tune:** diameter ~50 cm, linear damping ~0.25 (more roll), friction 0.4 / restitution 0.5.
+- [ ] **Dribble upgrade:** gain ~10, sprint knock-on (+~60 cm lead when sprinting), leash release (~350 cm), claim-speed gate.
+- [ ] **Sprint + stamina:** sprint 750 cm/s (1.5×), stamina 0–100 (drain/regen), gassed slowdown.
+- [ ] **Hold-to-charge shot:** 1.5 s charge, power min ~1500 → max ~4000 cm/s (~6× sprint), upward arc ~15%, distance shaping, light aim-assist to posts, overcharge spread.
+- [ ] **Pass:** power-by-distance, ~10% arc, lead the receiver, auto-pick best teammate.
+- [ ] **Goal scoring:** `BP_GoalTrigger` volume → detect loose ball → score++ → celebration → `ResetBall` (kickoff from center).
+- [ ] **Match clock:** `GS_Match` timer + a short period + kickoff (add halves/halftime after).
+- [ ] **HUD:** `WBP_GN_HUD` — score, clock, stamina bar, shot-charge meter.
+- → *Playable: dribble, pass, charge-shoot, SCORE, see score+clock, reset.*
+
+## M2 — Opponents & strategy
+- [ ] `BP_DefenderAI`: one defender (chase + tackle) first.
+- [ ] Tackle/steal mechanic (range ~200 cm, knockback, stun 1.5 s, cooldown).
+- [ ] Expand to 6-role AI table (GK / L+R back / 2 mids / striker): formation, pursuit distance, discipline, repulsion, possession state machine.
+- [ ] Difficulty tiers (AMATEUR→… scaling reaction/speed/accuracy/keeper reach); start AMATEUR.
+- → *Playable: beat a defender to score; difficulty scales.*
+
+## M3 — Nutmeg, skills & set pieces
+- [ ] **Nutmeg:** defender ~200 cm ahead (60° cone) → poke ball ~2000 cm/s through, stun 0.9 s, player burst ×1.35 for 1.1 s, cooldown 2.5 s + **GNARLY! style points + VFX**.
+- [ ] 1–2 skill moves (e.g. Elastico dash, Fake shot). Header.
+- [ ] Out-of-bounds → throw-in / corner / goal-kick. **Penalty** mini-mode (`WBP_Penalty`).
+- → *Playable: the signature nutmeg + set pieces.*
+
+## M4 — Presentation & juice
+- [ ] Dynamic camera (follow play, goal punch-in, brief slow-mo).
+- [ ] Turf material + line markings + stands/crowd placeholders + lighting pass.
+- [ ] SFX (kick/whistle/crowd/goal) + event commentary — **needs audio import (ask-before)** since project has no audio assets.
+- [ ] Title/round UI; GNARLY!/GOAL! popups polish.
+- [ ] Record a 15–30 s clip → `Docs/MARKETING_CLIPS.md`.
+- → *Trailer-quality vertical slice.*
+
+---
+
+## DEFERRED — live-service meta (build LAST, per `CLAUDE.md` guardrails; designed in `GAME_BLUEPRINT.md`)
+Leaderboards · tournaments · league progression · cosmetics/kits · badges · quests · accounts/save ·
+photo mode · online/multiplayer/replication · monetization · analytics · full roster/nations content · mobile/touch UI.
+
+---
+
+**Definition of done (core game):** open `LVL_TestArena`, press Play, and play a full arcade-soccer
+moment — sprint-dribble past a defender, nutmeg, charge-shoot, score with feedback + clock + HUD, reset —
+and record a clip. Then decide whether to layer on any deferred meta.
