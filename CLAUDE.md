@@ -15,8 +15,8 @@ Experimental **Unreal Engine 5.8 + MCP** arcade-soccer **vertical slice** of **G
 - UE **5.8.0 installed** (CL 55116800). VC++ runtime upgraded to **14.50.35719** (the missing redist caused install error `II-E1003` — now resolved; see `Docs/BUILD_NOTES.md`).
 - Project **created and open**: `GnarlyNutmegUE_MCP1` (Third Person, Blueprint, Starter Content on, Raytracing off). Default UE third-person content is present; **no Gnarly Nutmeg game assets exist yet**.
 - **Unreal MCP plugin ENABLED** (Epic `ModelContextProtocol`, Experimental). Streamable-HTTP server at **`http://127.0.0.1:8000/mcp`** (port 8000, path `/mcp`). Does **not** auto-start — start via console `ModelContextProtocol.StartServer` or Editor Prefs → *Model Context Protocol* → *Auto Start Server*. Project `.mcp.json` registers it as server `unreal`; **restart Claude Code** to load it.
-- **`AllToolsets` enabled** in `.uproject` → exposes the full MCP toolset suite (EditorToolset, Physics, Niagara, UMG, GAS, …) after editor restart. **Key limitation:** stock toolsets have **no actor-spawn / asset-create tool** — MCP is for inspect / select / camera / **PIE** / **screenshot capture** / config, NOT world-building.
-- **Workflow = Hybrid Python + MCP** (decided 2026-06-18): build arena/ball/goal/assets with **Unreal Python editor scripting**; use **MCP** to inspect, run PIE, and capture clips. See `Docs/MCP_NOTES.md` for the full capability map.
+- **`AllToolsets` enabled** in `.uproject` → exposes the full MCP toolset suite after editor restart. **Verified live 2026-06-18:** `list_toolsets` returns ~50 toolsets — the Python **`editor_toolset.*`** family (`SceneTools`, `AssetTools`, `BlueprintTools`, `MaterialTools`, `StaticMeshTools`, `PrimitiveTools`, `ObjectTools`, …) **plus** the C++ `EditorToolset` (selection/camera/PIE/screenshots) and domain suites (Physics, Niagara, UMG, GAS, Sequencer, …). **MCP CAN build the world here:** `SceneTools.add_to_scene_from_class` / `add_to_scene_from_asset` spawn actors, `remove_from_scene` deletes them. **Actor spawn→delete round-trip proven** (2026-06-18). Asset-creation tools (Blueprint/material/mesh/data-table, Niagara/UMG/Sequencer editing) are exposed but not yet exercised.
+- **Workflow = MCP-first world-building** (updated 2026-06-18 after verifying spawn/create are exposed; supersedes the earlier "Hybrid because MCP can't build the world" premise): build arena/ball/goal/assets via the **MCP `editor_toolset.*` tools** where one exists; fall back to **Unreal Python editor scripting** only for operations MCP lacks; use **MCP** to inspect, run PIE, and capture clips; manual editor + Claude guidance for Blueprint *graph* logic and feel-tuning. See `Docs/MCP_NOTES.md` for the full capability map.
 - A Roblox MCP server is present but is **unrelated** to this project — do not use it here.
 - Repo root = `C:\Users\chris\Unreal-Gnarly` (git here, CLAUDE.md + Docs + kit here). Treat all MCP setup as experimental/unstable; verify against current Epic docs.
 
@@ -99,13 +99,13 @@ Stay in Blueprints. Use placeholders (mannequin, sphere ball, cone defender, box
 
 Future C++ classes (note only, not now): `AGNPlayerCharacter`, `AGNSoccerBall`, `AGNGoalTrigger`, `UGNScoreComponent`, `UGNBallInteractionComponent`.
 
-## 11. MCP rules (corrected for what UE 5.8 actually exposes)
+## 11. MCP rules (corrected & verified 2026-06-18 against what UE 5.8 actually exposes)
 
-MCP = **inspection, navigation, PIE control, screenshot capture, and domain config** — **not** world-building.
+With `AllToolsets` enabled, MCP here covers **inspection, navigation, PIE control, screenshot capture, domain config, AND world-building** (actor spawn/remove, level load, asset creation). Verified live; actor spawn→delete round-trip proven.
 
-**Good MCP tasks (supported by EditorToolset etc.):** "List/select/focus visible actors." / "Get or set the camera transform." / "Start/Stop PIE." / "Capture a viewport screenshot." / "Open the editor for asset X." / "Search CVars." / Physics/Niagara/UMG/GameplayTags config queries.
+**Good MCP tasks (verified families):** Inspect/select/focus actors + camera get/set + Start/Stop PIE + capture viewport (`EditorToolset`). **Spawn/remove actors, load levels, manage outliner (`SceneTools`).** Create/edit Blueprints (`BlueprintTools`), materials (`MaterialTools`), meshes (`StaticMeshTools`), data tables, primitives; read/set object properties (`ObjectTools`). Niagara/UMG/GAS/Sequencer/Physics editing & config.
 
-**NOT available via stock MCP (use Python/editor instead):** spawning actors into a level, creating Blueprints/materials/levels, importing meshes. Do these with **Unreal Python editor scripting** (`unreal` API) or by hand in the editor.
+**Use Python only as a fallback** for operations no MCP tool exposes (or where a Python one-liner is genuinely simpler). The earlier claim that MCP "cannot spawn actors or create assets" was based on an incomplete toolset view (C++ `EditorToolset` only) and is **retracted** — the Python `editor_toolset.*` family provides these.
 
 **Bad asks regardless:** "Build the entire game." / "Make it AAA." / "Create full multiplayer."
 **Never** via MCP: mass deletes, whole-project C++ conversion, huge imports, packaging.

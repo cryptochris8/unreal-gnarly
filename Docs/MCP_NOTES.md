@@ -30,7 +30,7 @@
 1. In the editor, **start the MCP server** (console `ModelContextProtocol.StartServer`, or Auto Start + restart).
 2. `.mcp.json` (already created) registers the `unreal` HTTP server at `http://127.0.0.1:8000/mcp`.
 3. **Restart Claude Code** in this folder so it loads the new MCP server, then verify it lists the Unreal MCP tools.
-4. Run the `MCP_Test_Cube` smoke test below.
+4. Run the spawn round-trip smoke test below.
 
 Alternative to `.mcp.json`: `claude mcp add --transport http unreal http://127.0.0.1:8000/mcp`
 
@@ -55,17 +55,25 @@ Investigated live against the running server (real `initialize` / `tools/list` /
   (screenshots), `ScreenCoordsToWorld`/`WorldPosToScreenCoords`, `GetContentBrowserPath`/`SetContentBrowserPath`,
   `OpenEditorForAsset`/`GetOpenAssets`/`GetSelectedAssets`/`SelectAssets`, `SearchCVars`,
   **`StartPIE`/`StopPIE`**.
-- **⚠️ No turnkey world-building tools.** The shipped toolsets do **not** include generic
-  "spawn actor into level", "create Blueprint", or "create material" tools. So the kit's assumption
-  that MCP would place actors / author Blueprints does **not** hold for stock UE 5.8.
-  → World-building must come from the **editor directly** and/or **Python editor scripting**
-  (`PythonScriptPlugin` is present; `unreal` Python API can spawn actors and create assets).
-- **Likely workflow:** *hybrid* — MCP for inspect / select / camera / **PIE control** / **screenshot capture**
-  (great for the clip goal) + domain config (Physics/Niagara/UMG/GameplayTags); **Python** for creating
-  the arena, ball, goal, and other assets; manual Blueprint graph work where needed.
+- **✅ World-building tools ARE available (corrected 2026-06-18).** The earlier "no spawn / no create"
+  conclusion only looked at the C++ `EditorToolset` (which indeed just *selects* actors). With
+  `AllToolsets` on, the server also registers the **Python `editor_toolset.*` family**, which DOES
+  spawn actors and create assets:
+  - **`SceneTools`** — `add_to_scene_from_class`, `add_to_scene_from_asset` (spawn), `remove_from_scene`
+    (delete), `load_level`, `get_current_level`, `find_actors`, `create_level_instance`, `merge_actors`,
+    `trace_world`, outliner folder ops.
+  - **`AssetTools`**, **`BlueprintTools`**, **`MaterialTools`** / **`MaterialInstanceTools`**,
+    **`StaticMeshTools`** / **`SkeletalMeshTools`**, **`TextureTools`**, **`DataTableTools`** /
+    **`CurveTableTools`** / **`DataAssetTools`** / **`StringTableTools`**, **`PrimitiveTools`**
+    (add primitive geometry to actors), **`ObjectTools`** (list/get/set any UObject property).
+  - Plus domain editing suites: Niagara (full system editing), UMG (widget trees), GAS, PCG,
+    Sequencer/animation, Physics assets, GameplayTags, ConfigSettings, plugins, Slate UI automation.
+- **Workflow (updated 2026-06-18): MCP-first.** Build via MCP `editor_toolset.*` tools where one exists;
+  fall back to **Unreal Python** (`unreal` API) only for gaps; manual Blueprint *graph* work + Claude
+  guidance for logic and feel. MCP also drives inspect / camera / **PIE** / **screenshot capture** + config.
 
-> Decision pending (see `Docs/NEXT_STEPS.md`): which toolset plugins to enable, and how much to
-> lean on Python vs manual editor for world-building.
+> Decision (2026-06-18): **AllToolsets enabled**; **MCP-first world-building**, Python as fallback.
+> Capability and the actor spawn→delete round-trip verified live — see the results log below.
 
 ## Planned MCP setup sequence (from the kit)
 
@@ -76,21 +84,25 @@ Investigated live against the running server (real `initialize` / `tools/list` /
 5. **MCP usage preconditions** — only operate after: project is under Git, current level is saved, task is understood, and the operation is small + reversible.
 6. **Run the smoke test** (below).
 
-## First smoke test — REVISED (read-only, no spawn tool exists)
+## First smoke test — PASSED (actor spawn→delete round-trip, 2026-06-18)
 
-The kit's original `MCP_Test_Cube` test assumed MCP could *place* an actor — but stock UE 5.8
-has no actor-spawn tool (see capability section above). Revised reversible smoke test using
-`EditorToolset` (requires that plugin enabled + editor restart):
+The kit's original `MCP_Test_Cube` idea — spawn an actor via MCP — turned out to be **possible after
+all** (the earlier "no spawn tool" revision was wrong). Verified live via `SceneTools`:
 
-1. `tools/list` → confirm `EditorToolset` tools are present.
-2. `GetVisibleActors` / `GetSelectedActors` — read the current level (no mutation).
-3. `GetCameraTransform`, then `SetCameraTransform` to nudge the view, then set it back (reversible).
-4. `CaptureViewport` — grab a screenshot (proves we can capture clips later).
-5. `StartPIE` then `StopPIE` — prove we can drive play-in-editor.
+1. `list_toolsets` → ~50 toolsets present (EditorToolset, editor_toolset.*, Physics, Niagara, …). ✅
+2. `get_current_level` → `/Game/ThirdPerson/Lvl_ThirdPerson` (read live project state). ✅
+3. `add_to_scene_from_asset` (`/Engine/BasicShapes/Cube`, name `MCP_RoundTripTest_Cube`) → created
+   `StaticMeshActor_UAID_…` in PersistentLevel. ✅
+4. `find_actors` "MCP_RoundTripTest" → returned the spawned actor (confirmed in world). ✅
+5. `remove_from_scene` → `true`; `find_actors` again → `[]` (clean). Level not saved → zero net change. ✅
 
-All read-only or trivially reversible. If these work, the MCP control loop is proven; world-building
-then proceeds via Python/editor. (A true "spawn `MCP_Test_Cube`" test is only possible once we add
-a spawn capability via Python or a custom toolset.)
+The MCP build+inspect loop is proven. Read-only `EditorToolset` checks (GetVisibleActors, camera
+get/set, CaptureViewport, Start/Stop PIE) remain useful for inspection/clip capture but are no longer
+the *only* option — MCP can mutate the world directly.
+
+> Gotcha: `call_tool` wants the **bare** `tool_name` (e.g. `get_current_level`) with `toolset_name`
+> passed separately. Passing the fully-qualified `editor_toolset.toolsets.scene.SceneTools.get_current_level`
+> as `tool_name` fails with "Unknown tool".
 
 ## Good MCP tasks (use it for these)
 
@@ -107,8 +119,13 @@ a spawn capability via Python or a custom toolset.)
   rewriting major systems, changing engine files, modifying plugins, packaging builds,
   automated marketplace purchases.
 
-## Results log (fill in once connected)
+## Results log
 
 | Date | MCP action attempted | Tool/command used | Result | Reversible? | Notes |
 | --- | --- | --- | --- | --- | --- |
-| _pending_ | _UE 5.8 not installed; no Unreal MCP connected yet_ | — | — | — | — |
+| 2026-06-18 | List toolsets | `list_toolsets` | ✅ ~50 toolsets | n/a | EditorToolset + editor_toolset.* + Physics/Niagara/UMG/GAS/Sequencer/… |
+| 2026-06-18 | Read current level | `SceneTools.get_current_level` | ✅ `/Game/ThirdPerson/Lvl_ThirdPerson` | n/a | Live project state |
+| 2026-06-18 | Spawn cube | `SceneTools.add_to_scene_from_asset` | ✅ StaticMeshActor created | yes | `/Engine/BasicShapes/Cube` at (0,0,300) |
+| 2026-06-18 | Confirm present | `SceneTools.find_actors` | ✅ found 1 | n/a | name contains "MCP_RoundTripTest" |
+| 2026-06-18 | Delete cube | `SceneTools.remove_from_scene` | ✅ `true` | — | round-trip cleanup |
+| 2026-06-18 | Confirm gone | `SceneTools.find_actors` | ✅ `[]` | n/a | level clean; not saved → no net change |

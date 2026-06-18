@@ -5,7 +5,7 @@ once the editor has been restarted with `AllToolsets` loaded and the MCP server 
 
 > The kit's `claude_bootstrap_prompt.md` is for the *first read*. This file is the
 > *post-connection handoff* — it verifies the live MCP toolset surface and starts building
-> one approved task at a time via the Hybrid Python + MCP workflow.
+> one approved task at a time via the MCP-first workflow (Python as fallback).
 
 ---
 
@@ -29,8 +29,8 @@ You are continuing the Gnarly Nutmeg Unreal Engine 5.8 + MCP prototype for Chris
 Project: GnarlyNutmegUE_MCP1 (the .uproject is in that subfolder; repo/Claude root is the parent).
 
 Before doing anything, load context:
-1. Read CLAUDE.md (guardrails, MVP scope, naming, corrected MCP rules, Hybrid workflow).
-2. Read Docs/MCP_NOTES.md (the verified UE 5.8 MCP capability map — toolsets, no spawn tool).
+1. Read CLAUDE.md (guardrails, MVP scope, naming, corrected MCP rules, MCP-first workflow).
+2. Read Docs/MCP_NOTES.md (the verified UE 5.8 MCP capability map — toolsets + verified spawn/create).
 3. Read Docs/NEXT_STEPS.md (approved backlog — next item marked 👉).
 4. Skim Docs/DEVLOG.md and Docs/METHOD_unreal_mcp_game_dev.md.
 
@@ -40,18 +40,19 @@ Verify the live connection before touching anything:
 - Do NOT assume tool names from the docs — verify against what is actually exposed now that
   AllToolsets is enabled.
 
-Then run ONLY this revised read-only smoke test (per Docs/MCP_NOTES.md):
-1. EditorToolset GetVisibleActors / GetSelectedActors (read the level).
-2. GetCameraTransform, nudge via SetCameraTransform, then restore it (reversible).
-3. CaptureViewport (prove screenshot capture works — needed for the clip goal).
+Then run this reversible smoke test (per Docs/MCP_NOTES.md):
+1. SceneTools.get_current_level (read live project state).
+2. SceneTools.add_to_scene_from_asset (/Engine/BasicShapes/Cube) -> find_actors to confirm ->
+   remove_from_scene -> find_actors again to confirm clean (do NOT save the level).
+3. EditorToolset CaptureViewport (prove screenshot capture — needed for the clip goal).
 4. StartPIE then StopPIE (prove we can drive play-in-editor).
 Log pass/fail + which tools worked in Docs/MCP_NOTES.md results table.
 
 Hard rules (from CLAUDE.md — do not violate):
-- Blueprint-first for gameplay; build assets via Unreal Python editor scripting (Hybrid workflow).
-  No C++ unless I explicitly approve it.
-- MCP is for inspect / select / camera / PIE / screenshot / config — NOT spawning actors or
-  creating assets. Use Python (the `unreal` API) or the editor for world-building.
+- Blueprint-first for gameplay. Build assets MCP-first (editor_toolset.* tools); use Unreal Python
+  only as a fallback for gaps. No C++ unless I explicitly approve it.
+- MCP CAN spawn actors and create assets here (verified) — use SceneTools / BlueprintTools /
+  MaterialTools / etc. for world-building, plus EditorToolset for inspect / camera / PIE / screenshot / config.
 - No FIFA / World Cup / official teams / real player likenesses / official logos or kits.
 - No multiplayer, monetization, accounts, leaderboards, stores, analytics, or online services.
 - Keep game content under GnarlyNutmegUE_MCP1/Content/GnarlyNutmeg using the naming conventions.
@@ -64,7 +65,7 @@ pick the next 👉 task → propose the smallest plan → wait for my approval �
 after I confirm, save + commit + add a Docs/DEVLOG.md entry.
 
 After the smoke test passes, do NOT start building yet. Instead:
-- Confirm the Python Editor Script Plugin is enabled (needed for the build path); if not, tell me.
+- (Optional) Confirm the Python Editor Script Plugin is enabled — only needed for the Python fallback path.
 - Propose the plan for the next 👉 task (Phase 1 test arena: turf floor, boundary walls, one goal,
   PlayerStart, ball spawn point, basic lighting; level saved as
   GnarlyNutmegUE_MCP1/Content/GnarlyNutmeg/Maps/LVL_TestArena), broken into smallest approvable

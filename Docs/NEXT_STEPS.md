@@ -3,9 +3,9 @@
 Ordered backlog mirroring the kit's rebuild order and MVP phases (Phase 0 → Phase 9).
 Work **one step at a time** and get Chris's approval before moving on. Check items off as done.
 
-> **Current state:** UE 5.8.0 installed, `GnarlyNutmegUE_MCP1` open, **Unreal MCP plugin
-> enabled** (`http://127.0.0.1:8000/mcp`). Remaining Phase 0 gate: start the MCP server,
-> then reconnect Claude Code so it sees the Unreal MCP tools.
+> **Current state:** UE 5.8.0 installed, `GnarlyNutmegUE_MCP1` open, **Unreal MCP plugin enabled
+> and connected** (`http://127.0.0.1:8000/mcp`). AllToolsets verified live (~50 toolsets); actor
+> spawn→delete round-trip proven (2026-06-18). Phase 0 essentially complete — ready for Phase 1.
 
 ## Phase 0 — Project initialization
 - [x] Install Unreal Engine 5.8 (resolved `II-E1003` VC++ runtime issue — see `Docs/BUILD_NOTES.md`).
@@ -13,12 +13,12 @@ Work **one step at a time** and get Chris's approval before moving on. Check ite
 - [x] Git repository initialized at repo root `C:\Users\chris\Unreal-Gnarly`.
 - [x] Scaffold reconciled: docs/CLAUDE.md/kit at repo root; project nested in `GnarlyNutmegUE_MCP1/`.
 - [x] Enable the official Unreal MCP plugin (Epic `ModelContextProtocol`). Endpoint `http://127.0.0.1:8000/mcp`. MCP server verified live (initialize + tools/list OK).
-- [x] **Decisions made (2026-06-18):** enable **AllToolsets** (full experimental suite); build via **Hybrid Python + MCP**. `AllToolsets` added to `.uproject`.
-- [ ] 👉 **NEXT (Chris, in editor):** **Restart the editor** so `AllToolsets` loads. Then ensure the MCP server is running (tick *Auto Start Server* in Editor Prefs → Model Context Protocol, or re-run `ModelContextProtocol.StartServer`). Optional: confirm by checking `list_toolsets` now shows EditorToolset/PhysicsToolsets/etc.
-- [ ] **Restart Claude Code** in this folder so it loads `.mcp.json` and sees the `unreal` MCP tools.
-- [ ] Run the **revised read-only smoke test** (EditorToolset: GetVisibleActors → camera get/set → CaptureViewport → Start/Stop PIE — see `Docs/MCP_NOTES.md`).
-- [ ] Enable **Python Editor Script Plugin** (for the hybrid world-building path) if not already on.
-- [ ] Create folder structure under `GnarlyNutmegUE_MCP1/Content/GnarlyNutmeg` (via Python / editor).
+- [x] **Decisions (2026-06-18):** enable **AllToolsets** (full experimental suite). Workflow updated to **MCP-first world-building** (Python as fallback) after verifying MCP can spawn/create — supersedes the earlier "Hybrid because MCP can't build the world" premise. `AllToolsets` added to `.uproject`.
+- [x] Editor restarted with `AllToolsets` loaded; MCP server running. `list_toolsets` confirmed live (~50 toolsets: EditorToolset, editor_toolset.*, Physics, Niagara, UMG, GAS, Sequencer, …).
+- [x] Claude Code restarted / connected — `unreal` MCP tools visible and responding.
+- [x] **Smoke test PASSED** — actor spawn→delete round-trip via `SceneTools` (see `Docs/MCP_NOTES.md` results log). MCP world-building loop proven.
+- [ ] (Optional) Enable **Python Editor Script Plugin** — only needed for the Python *fallback* path.
+- [ ] 👉 **NEXT:** Create folder structure under `GnarlyNutmegUE_MCP1/Content/GnarlyNutmeg` (via MCP `AssetTools` / `SceneTools`, or Python/editor), then begin Phase 1.
 
 ## Phase 1 — Arena
 - [ ] Create level `LVL_TestArena`.

@@ -20,6 +20,27 @@ Golden rule (from the kit): build the smallest fun playable soccer moment first.
 
 ## Entries
 
+### 2026-06-18 (later) — MCP world-building VERIFIED; "no-spawn" claim retracted
+
+- **Task attempted:** Confirm the live MCP connection and test whether MCP can actually build the world.
+- **Files/assets changed:** `CLAUDE.md`, `Docs/MCP_NOTES.md`, `Docs/NEXT_STEPS.md`,
+  `Docs/METHOD_unreal_mcp_game_dev.md`, `Docs/BOOTSTRAP_HANDOFF_PROMPT.md`, this `DEVLOG.md` — all
+  corrected to the verified capability model. No game assets created (the round-trip cube was deleted).
+- **What worked:**
+  - Live MCP confirmed: `list_toolsets` → ~50 toolsets; `SceneTools.get_current_level` →
+    `/Game/ThirdPerson/Lvl_ThirdPerson`.
+  - **Actor spawn→delete round-trip PROVEN:** `add_to_scene_from_asset` (Engine cube) → `find_actors`
+    (present) → `remove_from_scene` (`true`) → `find_actors` (`[]`). Level not saved → zero net change.
+- **Correction (supersedes the entry below):** the earlier "no stock toolset spawns actors or creates
+  assets" finding was **wrong** — it only inspected the C++ `EditorToolset`. With `AllToolsets` on, the
+  Python **`editor_toolset.*`** family (`SceneTools`, `BlueprintTools`, `MaterialTools`,
+  `StaticMeshTools`, `ObjectTools`, …) DOES spawn actors and create assets. Workflow updated to
+  **MCP-first**, Python as fallback.
+- **What broke:** First `call_tool` passed the fully-qualified tool name and failed ("Unknown tool");
+  `tool_name` wants the **bare** name with `toolset_name` set separately. Retried OK.
+- **Next best step:** Chris to confirm the MCP-first workflow shift, then exercise an asset-creation
+  tool (e.g. `BlueprintTools` / `MaterialTools`) before the Phase 1 arena build.
+
 ### 2026-06-18 — MCP connected + capability mapped + workflow decided
 
 - **Task attempted:** Enable the Unreal MCP plugin, connect it, and learn what it can actually do.
@@ -31,6 +52,8 @@ Golden rule (from the kit): build the smallest fun playable soccer moment first.
   default (only `AgentSkillToolset` was active). The capability toolsets (`EditorToolset`, Physics,
   Niagara, UMG, GAS, …) ship as separate plugins. **No stock toolset spawns actors or creates assets** —
   so world-building must use **Unreal Python scripting**, not MCP. Full map in `Docs/MCP_NOTES.md`.
+  **[CORRECTED — see the entry above (2026-06-18 later): this was based on an incomplete toolset view;
+  MCP *can* spawn actors and create assets via the Python `editor_toolset.*` family.]**
 - **Decisions (Chris):** (1) enable **AllToolsets** (full suite) — added to `.uproject`; (2) build via
   **Hybrid Python + MCP**. Updated CLAUDE.md, MCP_NOTES, NEXT_STEPS, METHOD, and BOOTSTRAP_HANDOFF_PROMPT
   to match; revised the smoke test to read-only EditorToolset checks.

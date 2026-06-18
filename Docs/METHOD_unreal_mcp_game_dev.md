@@ -251,16 +251,23 @@ unverified change on top of another.
 - Navigate the Content Browser, open asset editors, list open/selected assets, search CVars
 - Domain config queries via Physics / Niagara / UMG / GameplayTags / GAS toolsets
 
-### What MCP CANNOT do (the big one)
-- **No turnkey "spawn actor into level", "create Blueprint", "create material", or "import mesh" tool.**
-  The shipped toolsets do not include generic world-building. → **Build assets with Unreal Python
-  editor scripting** (`PythonScriptPlugin`; the `unreal` API spawns actors and creates assets) and/or
-  the editor by hand. This is the **Hybrid Python + MCP** workflow.
+### What MCP CAN do for world-building (corrected June 2026)
+- The "no spawn / no create" claim once stated here was a **mistake** — it only inspected the C++
+  `EditorToolset`. With `AllToolsets` on, the server also registers the Python **`editor_toolset.*`**
+  family, which **spawns actors and creates assets**:
+  - **`SceneTools`** — spawn (`add_to_scene_from_class` / `add_to_scene_from_asset`), `remove_from_scene`,
+    `load_level`, `find_actors`, level instances, merge, world trace, outliner folders.
+  - **`BlueprintTools`**, **`MaterialTools`** / **`MaterialInstanceTools`**, **`StaticMeshTools`**,
+    **`PrimitiveTools`**, **`ObjectTools`** (get/set any UObject property), data tables, textures, etc.
+- **Verified live (2026-06-18):** actor spawn→delete round-trip via `SceneTools` passed end-to-end.
+  Asset-creation tools are exposed but not yet exercised. **Lesson:** enumerate the *full* live
+  `list_toolsets` (including the Python `editor_toolset.*` family) before concluding a capability is absent.
 
-### The Hybrid workflow in practice
-- **Python** (Claude writes, human runs in editor / via Python console): create the level, spawn
-  arena/ball/goal actors, create Blueprint & material assets, set components and properties.
-- **MCP**: inspect the result, drive the camera, run PIE, capture screenshots, query/config systems.
+### The MCP-first workflow in practice (updated June 2026)
+- **MCP `editor_toolset.*`**: create the level, spawn arena/ball/goal actors, create Blueprint &
+  material assets, set components/properties — directly, no human-run script needed.
+- **MCP `EditorToolset`**: inspect the result, drive the camera, run PIE, capture screenshots, config.
+- **Unreal Python (fallback)**: only for operations MCP lacks, or where a one-liner is simpler.
 - **Manual editor + Claude guidance**: Blueprint *graph* logic and anything needing feel (physics
   tuning, camera, animation).
 
