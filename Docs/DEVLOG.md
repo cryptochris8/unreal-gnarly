@@ -41,4 +41,4 @@ Golden rule (from the kit): build the smallest fun playable soccer moment first.
   2. Create a new project: **Games > Third Person**, **Blueprint**-first, **Starter Content: On**, **Raytracing: Off**, name `GnarlyNutmegUE_MCP_Prototype`.
   3. Enable the official Unreal MCP plugin (Edit > Plugins, search `MCP` / `Model Context Protocol`), restart editor.
   4. Reconnect Claude Code from the project root so it can see the Unreal MCP tools.
-  5. Then run the reversible `MCP_Test_Cube` smoke test (see `Docs/MCP_NOTES.md`).
+  5. Then paste `Docs/BOOTSTRAP_HANDOFF_PROMPT.md` to verify the connection, run the reversible `MCP_Test_Cube` smoke test (see `Docs/MCP_NOTES.md`), and begin Phase 1.
