@@ -20,6 +20,16 @@ Golden rule (from the kit): build the smallest fun playable soccer moment first.
 
 ## Entries
 
+### 2026-06-18 (M1) — HUD widget scaffold started (charge meter pending)
+
+- Started `WBP_GN_HUD` (UserWidget + RootCanvas, compiled + saved) for the charge meter / score HUD.
+- **Architecture decision pending:** UMG widget (player-driven — but `BP_GN_PlayerCharacter` inherits
+  `BeginPlay` from the Third Person char, which sets up movement/look input; overriding it to spawn the
+  widget risks breaking controls unless parent is called) **vs a Canvas `AHUD`** (engine-spawned via game
+  mode HUDClass, reads charge each frame, draws the bar — no BeginPlay override). **Lean Canvas HUD.**
+- Charge mechanic works by feel; the meter is visual feedback, deferred to a focused HUD batch.
+- **Remaining M1:** HUD (charge meter + on-screen score), sprint/stamina, pass, match clock.
+
 ### 2026-06-18 (M1) — Hold-to-charge shot
 
 - `BP_GN_PlayerCharacter`: added `ChargeStartTime` + `ShotPower` (float) vars. **LMB Pressed → `StartCharge`**

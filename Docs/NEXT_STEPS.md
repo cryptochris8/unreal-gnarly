@@ -24,11 +24,11 @@ milestone boundaries (not every tweak). Refine by playtest.
 - [ ] **Ball tune:** diameter ~50 cm, linear damping ~0.25 (more roll), friction 0.4 / restitution 0.5.
 - [ ] **Dribble upgrade:** gain ~10, sprint knock-on (+~60 cm lead when sprinting), leash release (~350 cm), claim-speed gate.
 - [ ] **Sprint + stamina:** sprint 750 cm/s (1.5×), stamina 0–100 (drain/regen), gassed slowdown.
-- [ ] **Hold-to-charge shot:** 1.5 s charge, power min ~1500 → max ~4000 cm/s (~6× sprint), upward arc ~15%, distance shaping, light aim-assist to posts, overcharge spread.
+- [x] **Hold-to-charge shot** — LMB hold scales power (tap ≈3000 → 1.5 s hold ≈5000 cm/s) + arc; near-ball gate. *(Distance shaping / aim-assist / overcharge = later polish.)*
 - [ ] **Pass:** power-by-distance, ~10% arc, lead the receiver, auto-pick best teammate.
-- [ ] **Goal scoring:** `BP_GoalTrigger` volume → detect loose ball → score++ → celebration → `ResetBall` (kickoff from center).
+- [x] **Goal scoring** — point-in-box on ball Tick at the +X goal → "GOAL!" + `ResetBall`. *(Real score # + celebration come with the HUD.)*
 - [ ] **Match clock:** `GS_Match` timer + a short period + kickoff (add halves/halftime after).
-- [ ] **HUD:** `WBP_GN_HUD` — score, clock, stamina bar, shot-charge meter.
+- [ ] 👉 **HUD:** `WBP_GN_HUD` — charge meter (priority), score, clock, stamina bar. *(WBP scaffold created; architecture TBD — UMG vs Canvas `AHUD` so we don't override the player's inherited BeginPlay/input.)*
 - → *Playable: dribble, pass, charge-shoot, SCORE, see score+clock, reset.*
 
 ## M2 — Opponents & strategy
