@@ -20,6 +20,26 @@ Golden rule (from the kit): build the smallest fun playable soccer moment first.
 
 ## Entries
 
+### 2026-06-18 (Phase 3 done) — BP_SoccerBall reset logic via MCP graph DSL
+
+- **Task attempted:** Ball reset + out-of-bounds reset (Chris approved). Authored Blueprint graph logic
+  via MCP `write_graph_dsl` — the first exercise of MCP logic authoring.
+- **Files/assets changed:** BP_SoccerBall (added `SpawnLocation` var, `ResetBall` fn, EventBeginPlay, EventTick).
+- **What worked (MCP-first):**
+  - `add_struct_variable` SpawnLocation (FVector); `add_function_graph` ResetBall.
+  - `ResetBall` fn: SetActorLocation(SpawnLocation, teleport) → GetComponentByClass(StaticMeshComponent) →
+    CastToStaticMeshComponent → SetPhysicsLinearVelocity(0) + SetPhysicsAngularVelocityinDegrees(0).
+  - `EventBeginPlay`: SetSpawnLocation = GetActorLocation. `EventTick`: if loc.z < -300 → ResetBall.
+  - `compile_blueprint` clean; saved. **MCP Blueprint logic authoring proven** (last unverified capability).
+- **DSL lessons:** capture a cast output with explicit `(bind v (Cast...) (:then..) (:CastFailed))`, not the
+  auto `_as_*` name; angular pin is `NewAngVel` (not `NewAngVelInDegrees`); component target pin is `self`;
+  function-call node id = `CallFunction|ResetBall`; discover ids/pins via `find_node_types`/`get_node_type_pins`.
+- **What broke (and fixed):** 2 `write_graph_dsl` errors (cast-output var name; angular-vel pin name) — both
+  fixed by reading the error and correcting. No other issues.
+- **Limitation:** the Z<-300 out-of-bounds check is a safety net, not normally triggered (ball is wall-contained).
+  `ResetBall` is now a clean reusable API for Phase 5 (goal → reset) and a Phase 2 reset input.
+- **Next best step:** Phase 4 — dribble nudge + charge-and-release shot (player-side input + impulse).
+
 ### 2026-06-18 (Phase 3 cont.) — Promoted ball to BP_SoccerBall asset
 
 - **Task attempted:** Promote the placeholder to a reusable `BP_SoccerBall` Blueprint (Chris chose

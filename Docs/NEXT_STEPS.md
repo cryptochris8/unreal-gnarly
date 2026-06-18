@@ -33,10 +33,10 @@ Work **one step at a time** and get Chris's approval before moving on. Check ite
 ## Phase 3 — Ball
 - [x] Create `BP_SoccerBall` with sphere mesh + physics *(parented to StaticMeshActor; instance `GN_Ball` placed at center; placeholder removed)*.
 - [x] Tune mass, damping *(start values: 2 kg, linear/angular damping 0.5; restitution/friction via physics material later)*.
-- [ ] 👉 Add ball reset + out-of-bounds reset *(graph DSL: `SpawnLocation` var + BeginPlay capture + `ResetBall` fn + Tick Z-check. Not yet functionally needed — ball is wall-contained; Phase 5 goal / Phase 2 input will call ResetBall.)*
+- [x] Add ball reset + out-of-bounds reset *(MCP graph DSL: `SpawnLocation` var + BeginPlay capture + `ResetBall` fn (teleport + zero velocity) + Tick Z<-300 safety net; compiles clean. Reusable `ResetBall` API for Phase 5.)*
 
 ## Phase 4 — Dribble and shoot
-- [ ] Dribble nudge on player-ball contact.
+- [ ] 👉 Dribble nudge on player-ball contact.
 - [ ] Add shoot input + charge shot variable.
 - [ ] Apply impulse in camera/player direction; add kick sound placeholder + temporary debug line.
 
