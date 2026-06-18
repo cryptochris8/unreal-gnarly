@@ -36,9 +36,9 @@ Work **one step at a time** and get Chris's approval before moving on. Check ite
 - [x] Add ball reset + out-of-bounds reset *(MCP graph DSL: `SpawnLocation` var + BeginPlay capture + `ResetBall` fn (teleport + zero velocity) + Tick Z<-300 safety net; compiles clean. Reusable `ResetBall` API for Phase 5.)*
 
 ## Phase 4 — Dribble and shoot
-- [ ] 👉 Dribble nudge on player-ball contact.
-- [ ] Add shoot input + charge shot variable.
-- [ ] Apply impulse in camera/player direction; add kick sound placeholder + temporary debug line.
+- [ ] Dribble nudge on player-ball contact *(emergent physics already feels good; deliberate nudge optional)*.
+- [ ] 👉 Shoot input + **charge** — press-to-shoot WORKS & playtested (LMB → `ShootBall`, ~12 m/s forward via `BP_GN_PlayerCharacter`). TODO: near-ball proximity gate + hold-to-charge power.
+- [x] Apply impulse in player direction *(`AddImpulse`, bVelChange; kick SFX deferred — no audio assets)*.
 
 ## Phase 5 — Goal scoring
 - [ ] Create goal collision volume; detect ball crossing goal line.
