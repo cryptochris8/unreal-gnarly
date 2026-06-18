@@ -20,6 +20,28 @@ Golden rule (from the kit): build the smallest fun playable soccer moment first.
 
 ## Entries
 
+### 2026-06-18 (Phase 1 cont.) — Arena greybox built (cleared platforms + pitch)
+
+- **Task attempted:** Turn LVL_TestArena into a flat soccer pitch (Increment 2). Chris approved clearing
+  the template greybox platforms.
+- **Files/assets changed:** LVL_TestArena + its OFPA external actors (`Content/__External*__/GnarlyNutmeg/`).
+  No content-browser assets deleted (only actor instances).
+- **What worked (all MCP-first via `ProgrammaticToolset` batch scripts):**
+  - Removed 54 greybox platform StaticMeshActors; kept `Floor` + lighting/sky + PlayerStart.
+  - Spawned 8 greybox actors from `/Engine/BasicShapes/Cube`: `GN_TurfField` (5000×3000), 4 walls
+    (`GN_Wall_{West,East,North,South}`, 100 thick × 400 tall), goal at +X end (`GN_Goal_{PostL,PostR,Crossbar}`,
+    ~1200 wide × 600 tall).
+  - Verified 8 `GN_` actors by label; `save_assets([])` saved the map + all dirty OFPA packages; focused
+    the viewport on the pitch.
+  - Learned `ProgrammaticToolset` (`execute_tool(name, json_str)` inside a `run()`); batched 54 deletes
+    + 8 spawns in 2 scripts instead of 60+ round-trips. Reuse going forward.
+- **What broke:** none.
+- **Layout (UU, origin = center):** field X∈[−2500,2500], Y∈[−1500,1500]; turf top ~Z21; walls at
+  x=±2550 / y=±1550 (100 thick, 400 tall); goal mouth at x≈2450 facing −X.
+- **Next best step:** basic greybox materials (green turf, distinct walls/goal) so it reads as a pitch +
+  is capture-worthy; then ball spawn point and Phase 3 ball. (Optional: validate MCP `CaptureViewport`
+  return handling — it returns inline base64 PNG — before relying on it for clips.)
+
 ### 2026-06-18 (Phase 1 start) — Content structure + LVL_TestArena created via MCP
 
 - **Task attempted:** Begin Phase 1 (arena). Create the `Content/GnarlyNutmeg` folder structure and a

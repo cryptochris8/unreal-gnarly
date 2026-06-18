@@ -22,8 +22,8 @@ Work **one step at a time** and get Chris's approval before moving on. Check ite
 
 ## Phase 1 — Arena
 - [x] Create level `LVL_TestArena` (duplicated from `Lvl_ThirdPerson` via MCP → `/Game/GnarlyNutmeg/Maps/`; World Partition; lit + playable).
-- [ ] 👉 Add flat turf field, boundary walls, one goal *(needs approval — clears the template's greybox platforms first)*.
-- [ ] Add player start + ball spawn point. *(PlayerStart inherited from the base level; still need a ball spawn point.)*
+- [x] Add flat turf field, boundary walls, one goal *(greybox via MCP: `GN_TurfField`, `GN_Wall_*`×4, `GN_Goal_*` posts+crossbar; cleared 54 template platforms)*.
+- [ ] 👉 Add ball spawn point + basic greybox materials (green turf / distinct walls+goal) so it reads as a pitch. *(PlayerStart inherited from base level.)*
 - [x] Add simple lighting, sky/background, camera-friendly composition. *(Inherited: DirectionalLight/SkyLight/SkyAtmosphere/fog/cloud/PPV.)*
 
 ## Phase 2 — Player
