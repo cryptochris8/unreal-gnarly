@@ -23,7 +23,3 @@ Saved/
 *.sdf
 *.VC.db
 *.VC.opendb
-
-# --- Abandoned first-attempt project (pending deletion) ---
-# Replaced by GnarlyNutmegUE_MCP1/. Remove this line once the folder is deleted.
-/GnarlyNutmegUE_MCP/

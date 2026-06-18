@@ -34,8 +34,11 @@ Golden rule (from the kit): build the smallest fun playable soccer moment first.
 - **What broke (and was fixed):**
   - `II-E1003` at 100% + VC++ "outdated" warning → fixed by installing the bundled redist (see `BUILD_NOTES.md` troubleshooting log).
   - "Launch did nothing" → just slow cold first-launch (shader compile + asset scan).
-- **Note:** An abandoned first-attempt project folder `GnarlyNutmegUE_MCP/` (~133 MB) remains at repo root — pending Chris's OK to delete.
-- **Next best step:** In the editor, enable the Unreal MCP plugin (Edit > Plugins), restart, reconnect Claude Code, then run the `MCP_Test_Cube` smoke test. Paste `Docs/BOOTSTRAP_HANDOFF_PROMPT.md` once connected.
+- **Note:** Deleted the abandoned first-attempt project folder `GnarlyNutmegUE_MCP/` (~133 MB) with Chris's OK.
+- **MCP plugin discovery (2026-06-18):** Edit > Plugins (search "MCP") shows two **Experimental** Epic plugins:
+  - **`Unreal MCP`** — *"Anthropic MCP (Model Context Protocol) server implementation for Unreal Engine."* → **This is the one to enable** (UE acts as the MCP server; Claude Code connects as client).
+  - `MCP Client Toolset` — an adapter for UE to connect *out* to local/private MCP servers (UE as client). Not needed for our workflow.
+- **Next best step:** Enable `Unreal MCP`, restart editor, find its server settings (port/address), then wire Claude Code to it and run the `MCP_Test_Cube` smoke test.
 
 ### 2026-06-17 — Project scaffolding + docs
 
