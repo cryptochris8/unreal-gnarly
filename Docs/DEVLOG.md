@@ -20,6 +20,14 @@ Golden rule (from the kit): build the smallest fun playable soccer moment first.
 
 ## Entries
 
+### 2026-06-18 (M1) — Goal scoring + real shot power
+
+- **Goal scoring:** `BP_SoccerBall` Tick point-in-box at the +X goal (x>2455, |y|<580, z<580) → on-screen
+  "GOAL!" + `ResetBall`. Closes the core loop (same point-in-box approach both prior games use). Playtested.
+- **Shot power:** `ShootBall` impulse 1200 → **3000 cm/s + 400 up arc** (bVelChange) to match the proven
+  ~6×-sprint feel. Playtested.
+- **Next:** hold-to-charge shot (3000→5000 by hold time) + real HUD score (move scoring to GameMode) + sprint.
+
 ### 2026-06-18 (Pivot) — Researched the 2 prior games; switched to blueprint-driven full-core build
 
 - **Task:** Chris asked whether the Hytopia + Roblox Gnarly Nutmeg projects could be a baseline — not just
