@@ -20,6 +20,23 @@ Golden rule (from the kit): build the smallest fun playable soccer moment first.
 
 ## Entries
 
+### 2026-06-18 (Phase 4) — Controlled dribble (ball stays at the player's feet)
+
+- **Task attempted:** Make the ball stay with the player when moving (controlled dribble). Before this,
+  contact just knocked the ball away (emergent physics only).
+- **Files/assets changed:** BP_GN_PlayerCharacter (new `DribbleControl` fn + EventTick → DribbleControl wire).
+- **What worked (playtested + tuned with Chris):**
+  - `DribbleControl` (DSL fn, runs every Tick): for each `BP_SoccerBall` within ~250 uu moving slower than
+    the shot threshold, steer it toward a point ~80 uu ahead of the player. Uses **velocity feedforward**
+    (ball inherits the player's velocity) + P-correction (gain 6); preserves the ball's vertical velocity;
+    skips fast balls so a shot still flies free.
+  - Wired EventTick → `CallFunction|DribbleControl` via the low-level node API (additive — LMB→ShootBall intact).
+- **Tuning journey:** v1 (P-control only) felt great walking, but at run speed the player overtook the ball →
+  physics collision flung it → it exceeded the speed gate → detached. Fix = **feedforward** (ball matches
+  player velocity, never overtaken). Then pulled carry distance 150 → **80 uu** so it rides near the feet.
+- **What broke (and fixed):** run-speed detach → fixed via feedforward. (`Transformation|GetVelocity` = player velocity.)
+- **Next best step:** Phase 5 goal scoring (uses `ResetBall`); or hold-to-charge shot.
+
 ### 2026-06-18 (Phase 4) — Shoot works; input binding done via pure MCP
 
 - **Task attempted:** Phase 4 shot (Chris chose low-level MCP input wiring over a Python snippet).
