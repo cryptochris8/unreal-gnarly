@@ -14,7 +14,8 @@ Experimental **Unreal Engine 5.8 + MCP** arcade-soccer **vertical slice** of **G
 
 - UE **5.8.0 installed** (CL 55116800). VC++ runtime upgraded to **14.50.35719** (the missing redist caused install error `II-E1003` — now resolved; see `Docs/BUILD_NOTES.md`).
 - Project **created and open**: `GnarlyNutmegUE_MCP1` (Third Person, Blueprint, Starter Content on, Raytracing off). Default UE third-person content is present; **no Gnarly Nutmeg game assets exist yet**.
-- **Unreal MCP plugin NOT yet enabled; Claude Code not yet connected to Unreal MCP.** A Roblox MCP server is present but is **unrelated** to this project — do not use it here.
+- **Unreal MCP plugin ENABLED** (Epic `ModelContextProtocol`, Experimental). Streamable-HTTP server at **`http://127.0.0.1:8000/mcp`** (default port 8000, path `/mcp`). It does **not** auto-start — start via editor console `ModelContextProtocol.StartServer` or Editor Prefs → *Model Context Protocol* → *Auto Start Server*. Project `.mcp.json` registers it as server `unreal`; **restart Claude Code** to load it. Full details: `Docs/MCP_NOTES.md`.
+- A Roblox MCP server is present but is **unrelated** to this project — do not use it here.
 - Repo root = `C:\Users\chris\Unreal-Gnarly` (git here, CLAUDE.md + Docs + kit here). Treat all MCP setup as experimental/unstable; verify against current Epic docs.
 
 ## 4. MVP scope (the only thing that matters now)

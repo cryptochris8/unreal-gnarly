@@ -1,17 +1,38 @@
 # MCP_NOTES — Unreal MCP experiment log
 
-## Current state (2026-06-17) — honest
+## Current state (2026-06-18)
 
-- **No Unreal MCP server is connected.** The official Unreal MCP plugin requires UE 5.8,
-  which is **not installed yet**.
-- A **Roblox MCP** (`Roblox_Studio`) is present in this Claude Code session, but it is
-  **unrelated** to this Unreal project and must not be used for Gnarly Nutmeg Unreal work.
-- All MCP steps below are **pending Chris installing UE 5.8, creating the project, and
-  enabling + connecting the Unreal MCP plugin.**
+- **Plugin enabled:** Epic's official **`ModelContextProtocol`** plugin (Experimental), at
+  `…/UE_5.8/Engine/Plugins/Experimental/ModelContextProtocol`. Shown in Plugins as **"Unreal MCP"**.
+  (The other hit, "MCP Client Toolset", is unrelated — that makes UE a *client* of other MCP servers. Leave it OFF.)
+- **Transport:** streamable **HTTP** via Unreal's built-in HTTP server, bound to localhost.
+- **Endpoint (defaults, confirmed in plugin source `ModelContextProtocol.h`):**
+  **`http://127.0.0.1:8000/mcp`** — port `8000`, path `/mcp`.
+- **Server start:** `bAutoStartServer` defaults to **false**, so the HTTP server does **not**
+  start on its own. Start it one of two ways:
+  - **Per session now:** open the editor console (backtick `` ` `` or Output Log Cmd box) and run
+    **`ModelContextProtocol.StartServer`** (optional `ModelContextProtocol.StartServer 8000`).
+  - **Persistently:** Editor Preferences → *Model Context Protocol* → *Server* → tick
+    **Auto Start Server**, then restart the editor (starts at module load).
+  - CLI override available: `-ModelContextProtocolPort=N`.
+- **Confirm listening:** editor log line `LogModelContextProtocol: Starting MCP server on port 8000`.
+- **Tool model:** `bEnableToolSearch=true` (default) → `tools/list` exposes 3 meta-tools
+  (`list_toolsets`, `describe_toolset`, `call_tool`); the model discovers/dispatches the rest on demand.
+- **Claude Code side:** project **`.mcp.json`** at repo root points `unreal` → the endpoint above
+  (`type: http`). Claude Code must be **restarted** to pick up a new `.mcp.json` server.
+- A **Roblox MCP** (`Roblox_Studio`) is also present but is **unrelated** — do not use it here.
 
-> Unreal MCP support is new and experimental. Verify exact setup steps against the
-> installed UE 5.8 editor, Epic docs, and the plugin UI before assuming a command or
-> config path is final. Do not substitute an unofficial plugin without Chris's approval.
+> Unreal MCP is Experimental. The plugin/menu/flow may change between UE builds — re-verify against
+> the installed editor and Epic docs. Settings are stored per-project in `EditorPerProjectUserSettings`.
+
+## Connect Claude Code (one-time)
+
+1. In the editor, **start the MCP server** (console `ModelContextProtocol.StartServer`, or Auto Start + restart).
+2. `.mcp.json` (already created) registers the `unreal` HTTP server at `http://127.0.0.1:8000/mcp`.
+3. **Restart Claude Code** in this folder so it loads the new MCP server, then verify it lists the Unreal MCP tools.
+4. Run the `MCP_Test_Cube` smoke test below.
+
+Alternative to `.mcp.json`: `claude mcp add --transport http unreal http://127.0.0.1:8000/mcp`
 
 ## Planned MCP setup sequence (from the kit)
 

@@ -3,19 +3,20 @@
 Ordered backlog mirroring the kit's rebuild order and MVP phases (Phase 0 → Phase 9).
 Work **one step at a time** and get Chris's approval before moving on. Check items off as done.
 
-> **Current state:** UE 5.8.0 installed, `GnarlyNutmegUE_MCP1` project created and open.
-> Remaining Phase 0 blocker: the Unreal MCP plugin isn't enabled and Claude Code isn't
-> connected to it yet — that's the next gate before any build work.
+> **Current state:** UE 5.8.0 installed, `GnarlyNutmegUE_MCP1` open, **Unreal MCP plugin
+> enabled** (`http://127.0.0.1:8000/mcp`). Remaining Phase 0 gate: start the MCP server,
+> then reconnect Claude Code so it sees the Unreal MCP tools.
 
 ## Phase 0 — Project initialization
 - [x] Install Unreal Engine 5.8 (resolved `II-E1003` VC++ runtime issue — see `Docs/BUILD_NOTES.md`).
 - [x] Create UE 5.8 **Third Person Blueprint** project `GnarlyNutmegUE_MCP1` (Starter Content on, Raytracing off).
 - [x] Git repository initialized at repo root `C:\Users\chris\Unreal-Gnarly`.
 - [x] Scaffold reconciled: docs/CLAUDE.md/kit at repo root; project nested in `GnarlyNutmegUE_MCP1/`.
-- [ ] 👉 **NEXT (Chris, in editor):** Enable the official Unreal MCP plugin (Edit > Plugins → search `MCP` / `Model Context Protocol`), restart the editor.
-- [ ] Reconnect Claude Code so it can see the Unreal MCP tools.
-- [ ] Create folder structure under `GnarlyNutmegUE_MCP1/Content/GnarlyNutmeg` (in-editor / via MCP).
+- [x] Enable the official Unreal MCP plugin (Epic `ModelContextProtocol`). Endpoint `http://127.0.0.1:8000/mcp`.
+- [ ] 👉 **NEXT (Chris, in editor):** Start the MCP server — console `ModelContextProtocol.StartServer` (and/or tick *Auto Start Server* in Editor Prefs). Confirm log: `Starting MCP server on port 8000`.
+- [ ] **Restart Claude Code** in this folder so it loads `.mcp.json` and sees the `unreal` MCP tools.
 - [ ] Run the reversible `MCP_Test_Cube` smoke test (see `Docs/MCP_NOTES.md`).
+- [ ] Create folder structure under `GnarlyNutmegUE_MCP1/Content/GnarlyNutmeg` (in-editor / via MCP).
 
 ## Phase 1 — Arena
 - [ ] Create level `LVL_TestArena`.
