@@ -18,13 +18,13 @@ Work **one step at a time** and get Chris's approval before moving on. Check ite
 - [x] Claude Code restarted / connected — `unreal` MCP tools visible and responding.
 - [x] **Smoke test PASSED** — actor spawn→delete round-trip via `SceneTools` (see `Docs/MCP_NOTES.md` results log). MCP world-building loop proven.
 - [ ] (Optional) Enable **Python Editor Script Plugin** — only needed for the Python *fallback* path.
-- [ ] 👉 **NEXT:** Create folder structure under `GnarlyNutmegUE_MCP1/Content/GnarlyNutmeg` (via MCP `AssetTools` / `SceneTools`, or Python/editor), then begin Phase 1.
+- [x] Create folder structure under `GnarlyNutmegUE_MCP1/Content/GnarlyNutmeg` (14 folders via MCP `AssetTools.create_folder`, 2026-06-18).
 
 ## Phase 1 — Arena
-- [ ] Create level `LVL_TestArena`.
-- [ ] Add flat turf field, boundary walls, one goal.
-- [ ] Add player start + ball spawn point.
-- [ ] Add simple lighting, sky/background, camera-friendly composition.
+- [x] Create level `LVL_TestArena` (duplicated from `Lvl_ThirdPerson` via MCP → `/Game/GnarlyNutmeg/Maps/`; World Partition; lit + playable).
+- [ ] 👉 Add flat turf field, boundary walls, one goal *(needs approval — clears the template's greybox platforms first)*.
+- [ ] Add player start + ball spawn point. *(PlayerStart inherited from the base level; still need a ball spawn point.)*
+- [x] Add simple lighting, sky/background, camera-friendly composition. *(Inherited: DirectionalLight/SkyLight/SkyAtmosphere/fog/cloud/PPV.)*
 
 ## Phase 2 — Player
 - [ ] Use Third Person character as placeholder; tune movement speed.

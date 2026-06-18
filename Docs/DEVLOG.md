@@ -20,6 +20,30 @@ Golden rule (from the kit): build the smallest fun playable soccer moment first.
 
 ## Entries
 
+### 2026-06-18 (Phase 1 start) — Content structure + LVL_TestArena created via MCP
+
+- **Task attempted:** Begin Phase 1 (arena). Create the `Content/GnarlyNutmeg` folder structure and a
+  working test-arena level — MCP-first.
+- **Files/assets changed:**
+  - Created 14 content folders under `/Game/GnarlyNutmeg/` (Maps, Materials, Meshes, Blueprints/{Arena,
+    Ball, Goals, Characters, Gameplay, UI}, Input, Data, Audio, VFX, Prototypes) via `AssetTools.create_folder`.
+  - Created **`/Game/GnarlyNutmeg/Maps/LVL_TestArena`** by duplicating `Lvl_ThirdPerson`
+    (`AssetTools.duplicate` → `save_assets` → `SceneTools.load_level`). On disk: `Content/GnarlyNutmeg/`
+    plus OFPA actors under `Content/__ExternalActors__/GnarlyNutmeg/` and `__ExternalObjects__/GnarlyNutmeg/`.
+- **What worked:**
+  - All MCP-first — no Python needed. folder + duplicate + save + load all succeeded.
+  - LVL_TestArena verified: `get_current_level` confirms it's loaded; `find_actors` shows full lighting
+    (DirectionalLight/SkyLight/SkyAtmosphere/fog/cloud/PPV), `Floor`, `PlayerStart`, and the template's
+    greybox platforms. World Partition level. Immediately playable (third-person character).
+  - ThirdPerson template stayed **pristine in git** (the earlier cube test was net-zero; save = no diff).
+- **What broke (and fix):** `load_level` refused while a level had unsaved changes ("save the level before
+  loading it"). Fix: `save_assets` the dirty current level AND the freshly-duplicated target, then `load_level`.
+- **Discrepancy found:** CLAUDE.md §3 says "Starter Content on" but **Starter Content is not installed**
+  (no `/Game/StarterContent`). Only the Third Person template + `/Game/LevelPrototyping` greybox assets exist.
+  → Greybox with LevelPrototyping materials/meshes + engine BasicShapes. (Doc fix pending.)
+- **Next best step:** Increment 2 (needs approval — deletes template platforms): strip the greybox platforms,
+  add a large flat turf field + 4 boundary walls + one goal box; then ball spawn point.
+
 ### 2026-06-18 (later) — MCP world-building VERIFIED; "no-spawn" claim retracted
 
 - **Task attempted:** Confirm the live MCP connection and test whether MCP can actually build the world.
