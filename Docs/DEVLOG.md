@@ -20,6 +20,14 @@ Golden rule (from the kit): build the smallest fun playable soccer moment first.
 
 ## Entries
 
+### 2026-06-18 (M1) — Hold-to-charge shot
+
+- `BP_GN_PlayerCharacter`: added `ChargeStartTime` + `ShotPower` (float) vars. **LMB Pressed → `StartCharge`**
+  (record `GetGameTimeinSeconds`); **Released → `ReleaseShot`** (charge = clamp(held/1.5, 0, 1); ShotPower =
+  3000 + 2000×charge; → `ShootBall`). `ShootBall` now reads `ShotPower`. Tap ≈ 3000, full 1.5 s hold ≈ 5000 cm/s.
+- Input rewired via low-level node API (deleted old Pressed→ShootBall; wired Pressed→StartCharge, Released→ReleaseShot). Clamp done inline with `select` (no clean clamp node). Compiled clean.
+- **Next:** HUD (move score to GameMode + `WBP_GN_HUD` score/charge meter) + sprint.
+
 ### 2026-06-18 (M1) — Goal scoring + real shot power
 
 - **Goal scoring:** `BP_SoccerBall` Tick point-in-box at the +X goal (x>2455, |y|<580, z<580) → on-screen
