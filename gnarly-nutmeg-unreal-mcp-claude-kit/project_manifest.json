@@ -1,0 +1,27 @@
+{
+  "project": "Gnarly Nutmeg Unreal MCP Prototype",
+  "created_for": "Chris Campbell",
+  "engine_target": "Unreal Engine 5.8",
+  "workflow": "Claude Code + Unreal MCP experimental setup",
+  "platform": "Windows-first development",
+  "mvp": [
+    "small arena",
+    "third-person player movement",
+    "physics soccer ball",
+    "shoot mechanic",
+    "basic nutmeg move",
+    "goal detection",
+    "score UI",
+    "clip-ready polish"
+  ],
+  "do_not_use": [
+    "FIFA branding",
+    "World Cup branding",
+    "official tournament logos",
+    "real player likenesses",
+    "official team crests",
+    "official stadium names"
+  ],
+  "recommended_first_prompt_file": "claude_bootstrap_prompt.md",
+  "notes": "This is an experimental first Unreal project based on Gnarly Nutmeg from Hytopia and Roblox. It is not a direct port."
+}

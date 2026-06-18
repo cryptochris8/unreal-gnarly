@@ -1,0 +1,117 @@
+# CLAUDE.md — Gnarly Nutmeg Unreal MCP Prototype
+
+Persistent project memory. Read this before acting. Full detail lives in `gnarly-nutmeg-unreal-mcp-claude-kit/` — do not re-read the whole kit unless this file points you there.
+
+## 1. Project
+
+Experimental **Unreal Engine 5.8 + MCP** arcade-soccer **vertical slice** of **Gnarly Nutmeg**, an original arcade soccer concept previously explored in Hytopia and Roblox. This is a **fresh rebuild, NOT a port** — we recreate the smallest fun moment in UE, not every prior feature. Recommended project name: **`GnarlyNutmegUE_MCP_Prototype`**. Owner: **Chris Campbell** (Athlete Domains / AppalachAI Studios). It is a proof-of-work to test whether Claude Code + Unreal MCP accelerate UE dev and whether the game feels better in Unreal.
+
+## 2. Golden rule
+
+**Build the smallest fun playable soccer moment first. Do not over-engineer.**
+
+## 3. Current state (honest, as of 2026-06-17)
+
+- UE 5.8 **not installed yet**; **no `.uproject` exists**.
+- **No Unreal MCP server connected.** A Roblox MCP server is present but is **unrelated** to this project — do not use it here.
+- Only scaffolding + Docs created so far (2026-06-17). Treat all MCP setup as experimental/unstable; verify against current Epic docs.
+
+## 4. MVP scope (the only thing that matters now)
+
+Core loop: **spawn → run to ball → dribble → nutmeg past defender → charge shot → score → feedback → reset.**
+
+The 8 MVP items:
+1. Third-person player movement + sprint + soccer-facing camera.
+2. Physics soccer ball (nudge/dribble, reset, out-of-bounds reset).
+3. Small arena: turf, boundary walls, one goal, player start, ball spawn.
+4. Dribble nudge on ball contact.
+5. Charge-and-release shot impulse.
+6. Goal trigger detects ball, increments score, plays feedback, resets ball.
+7. Simple nutmeg move (impulse + player burst + style points + VFX/audio).
+8. HUD: score, style bonus, shot charge, GNARLY!/GOAL! popups.
+
+## 5. Hard guardrails (DO NOT)
+
+**No protected branding:** FIFA, World Cup, FIFA World Cup, official tournament logos, national team crests, real player likenesses, official stadium names, official kit designs, copyrighted mascots.
+
+**No premature systems** (until the single-player fun loop is proven): multiplayer, monetization, accounts, leaderboards, cosmetics store, season pass, complex inventory, analytics SDK, online services, Steamworks, mobile builds. Also avoid early: Gameplay Ability System, AI behavior trees, replication, online subsystems.
+
+**Allowed safer phrasings:** "global soccer summer", "international soccer season", "world soccer fever", "arcade soccer", "street soccer", "tournament-inspired arcade mode".
+
+## 6. Ask-before list (require Chris's approval)
+
+- Deleting assets
+- Overwriting major Blueprints
+- Changing project engine version
+- Converting Blueprint project to C++
+- Installing third-party plugins
+- Importing large Marketplace/Fab packs
+- Changing packaging settings
+- Renaming the whole project
+
+## 7. Workflow loop
+
+1. Plan the smallest change.
+2. Make the change.
+3. Test in editor.
+4. Save.
+5. Commit (Git, after milestones).
+6. Update `Docs/DEVLOG.md` (date, task, files/assets changed, what worked, what broke, next step).
+
+Output style: clear steps, exact file paths, small diffs, test instructions, rollback instructions.
+
+## 8. Naming conventions
+
+| Prefix | Type |
+|--------|------|
+| `BP_`  | Blueprints / Characters |
+| `WBP_` | Widgets |
+| `M_`   | Materials |
+| `MI_`  | Material instances |
+| `IA_`  | Input actions |
+| `IMC_` | Input mapping contexts |
+| `LVL_` | Levels |
+| `GM_`  | Game modes |
+| `PC_`  | Player controllers |
+| `DA_`  | Data assets |
+
+Bad names to avoid: `NewBlueprint3`, `test2_final`, `copy_of_goal_REALFINAL`.
+
+## 9. Where things live
+
+- All game content under **`Content/GnarlyNutmeg/`** (subfolders: `Blueprints/{Characters,Ball,Goals,Arena,Gameplay,UI}`, `Maps`, `Materials`, `Meshes`, `Audio`, `VFX`, `Data`, `Input`, `Prototypes`).
+- **`Docs/`** at project root: `DEVLOG.md`, `BUILD_NOTES.md`, `MCP_NOTES.md`, `MARKETING_CLIPS.md`, `BUGS.md`, `NEXT_STEPS.md`.
+
+Planned asset list:
+- `BP_GN_PlayerCharacter`, `BP_SoccerBall`, `BP_GoalTrigger`, `BP_ArenaBoundary`, `BP_DefenderDummy`
+- `WBP_GN_HUD`
+- `M_Turf_Prototype`, `M_Ball_Prototype`
+- `LVL_TestArena`
+- `IMC_GnarlyNutmeg`, `IA_Shoot`, `IA_Nutmeg`, `IA_Sprint`, `IA_ResetBall`
+
+## 10. Blueprint-first
+
+Stay in Blueprints. Use placeholders (mannequin, sphere ball, cone defender, box goal, basic turf). Use Enhanced Input. Only move to C++ when a system is **stable** and needs performance/architecture/formalized utilities — not before.
+
+Future C++ classes (note only, not now): `AGNPlayerCharacter`, `AGNSoccerBall`, `AGNGoalTrigger`, `UGNScoreComponent`, `UGNBallInteractionComponent`.
+
+## 11. MCP rules
+
+Use MCP only for **small, specific, reversible editor actions.**
+
+Good tasks: "Create a simple goal collision volume." / "Place four boundary walls around the test arena." / "List all Blueprints in Content/GnarlyNutmeg." / "Create a material instance for bright turf."
+
+Bad tasks: "Build the entire game." / "Make it AAA." / "Import everything and fix it." / "Create full multiplayer."
+
+**Never** via MCP: mass deletes, whole-project C++ conversion, huge imports, packaging.
+**Always before MCP ops:** project under Git + current level saved.
+
+## 12. Definition of done
+
+Open the project, press Play, and within **30 seconds**: move, dribble, nutmeg, shoot, score, see score feedback, and record a 15–30s clip.
+
+## 13. Pointers
+
+- Full detail: **`gnarly-nutmeg-unreal-mcp-claude-kit/`** (do not modify the kit).
+- Reusable methodology: **`Docs/METHOD_unreal_mcp_game_dev.md`** (being created separately).
+- Live backlog: **`Docs/NEXT_STEPS.md`**.

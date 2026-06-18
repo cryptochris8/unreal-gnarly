@@ -1,0 +1,25 @@
+# =============================================================================
+# .gitignore - Gnarly Nutmeg Unreal MCP Prototype (Unreal Engine 5.8)
+# -----------------------------------------------------------------------------
+# Tuned for Unreal Engine projects.
+#   - IGNORE engine/editor-generated and IDE-generated output below.
+#   - KEEP Content/ tracked  (your real .uasset/.umap assets live here)
+#   - KEEP Config/  tracked  (project .ini config)
+#   - KEEP the .uproject tracked
+# =============================================================================
+
+# --- Unreal generated directories ---
+Binaries/
+Build/
+DerivedDataCache/
+Intermediate/
+Saved/
+
+# --- Visual Studio / IDE ---
+.vs/
+*.sln
+*.suo
+*.opensdf
+*.sdf
+*.VC.db
+*.VC.opendb
