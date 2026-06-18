@@ -223,42 +223,53 @@ unverified change on top of another.
 
 ---
 
-## 6. How to Drive MCP Well
+## 6. How to Drive MCP Well — and What It Actually Does (verified UE 5.8.0)
 
-MCP is a **power tool for specific editor actions, not vague giant requests.** Always
-back up first (clean git + saved level). Keep actions small, specific, and reversible.
+> ⭐ **Hard-won reality (verified live, June 2026).** UE 5.8's official `ModelContextProtocol`
+> plugin is a **streamable-HTTP MCP server** (`http://127.0.0.1:8000/mcp` by default). But its
+> capabilities are **NOT** what the early kit assumed. Read this before planning any MCP work.
 
-### Generic MCP capabilities (confirm exact tool names once connected — [VERIFY IN EDITOR])
-- list/inspect level actors and project assets
-- place a simple/placeholder actor
-- set an actor transform (location/rotation/scale)
-- create a simple material or material instance
-- create or edit a basic Blueprint asset
-- run Play-in-Editor (if supported)
-- collect logs/errors
+### How the capability model really works
+- The server exposes tools via **"toolsets"** (`UToolsetDefinition` classes registered in the
+  **ToolsetRegistry**). With tool-search on (default), `tools/list` returns 3 meta-tools —
+  `list_toolsets`, `describe_toolset`, `call_tool` — and the model discovers the rest on demand.
+- **Out of the box only `AgentSkillToolset` is registered** (skills CRUD — not editor ops).
+- The real capability toolsets ship as **separate plugins** under
+  `Engine/Plugins/Experimental/Toolsets/`, **disabled by default**. Enable them (individually, or
+  via the **`AllToolsets`** aggregator) and restart the editor; they then appear over MCP.
+  Available: `EditorToolset`, `PhysicsToolsets`, `NiagaraToolsets`, `UMGToolSet`, `GASToolsets`,
+  `GameplayTagsToolset`, `StateTreeToolset`, `SemanticSearchToolset`, `PCGToolset`, `MVVMToolset`,
+  `GameFeaturesToolset`, `DataRegistryToolset`, and more.
+- **Server doesn't auto-start** unless `bAutoStartServer` is on; else run console
+  `ModelContextProtocol.StartServer`.
 
-### Good tasks (small / specific / reversible)
-- "Place four boundary walls around the test arena at these coordinates."
-- "Create a material instance `MI_Turf_Bright` from `M_Turf_Prototype`."
-- "List all Blueprints in `Content/<GameName>`."
-- "Create a simple goal collision volume named `BP_GoalTrigger`."
+### What MCP CAN do (e.g. `EditorToolset`)
+- Inspect/select/focus actors (`GetVisibleActors`, `GetSelectedActors`, `SelectActors`, `FocusOnActors`)
+- Get/set the camera (`GetCameraTransform`, `SetCameraTransform`); screen↔world coords
+- **Run Play-in-Editor** (`StartPIE` / `StopPIE`)
+- **Capture screenshots** (`CaptureViewport`, `CaptureEditorImage`, `CaptureAssetImage`) — great for clips
+- Navigate the Content Browser, open asset editors, list open/selected assets, search CVars
+- Domain config queries via Physics / Niagara / UMG / GameplayTags / GAS toolsets
 
-### Bad tasks (giant / vague — refuse or break down)
-- "Build the entire game." · "Make it AAA." · "Import everything and fix it." ·
-  "Create full multiplayer."
+### What MCP CANNOT do (the big one)
+- **No turnkey "spawn actor into level", "create Blueprint", "create material", or "import mesh" tool.**
+  The shipped toolsets do not include generic world-building. → **Build assets with Unreal Python
+  editor scripting** (`PythonScriptPlugin`; the `unreal` API spawns actors and creates assets) and/or
+  the editor by hand. This is the **Hybrid Python + MCP** workflow.
 
-### When MCP helps most
-Repetitive placement (rows of walls/cones), material/instance creation, listing and
-inspecting assets/actors, applying transforms, bulk-but-mechanical layout work.
+### The Hybrid workflow in practice
+- **Python** (Claude writes, human runs in editor / via Python console): create the level, spawn
+  arena/ball/goal actors, create Blueprint & material assets, set components and properties.
+- **MCP**: inspect the result, drive the camera, run PIE, capture screenshots, query/config systems.
+- **Manual editor + Claude guidance**: Blueprint *graph* logic and anything needing feel (physics
+  tuning, camera, animation).
 
-### When to just use the editor by hand
-Anything needing taste or feel (physics tuning, camera, animation, painting), anything
-touching lots of binary state at once, or anything the experimental plugin can't do
-reliably. If MCP is flaky for a task, fall back to giving the human exact editor steps.
+### Always
+- Clean git + saved level before any mutation (Python or MCP). Keep actions small and reversible.
+- **Never** (without explicit approval): mass-delete assets, convert to C++, import huge packs,
+  edit engine files/plugins, or package builds.
 
-**Never use MCP for** (without explicit approval): mass-deleting assets, converting the
-project to C++, importing huge asset packs, rewriting major systems, editing engine files
-or plugins, or packaging builds.
+> Re-verify per engine build — this is an Experimental plugin and the toolset surface may change.
 
 ---
 

@@ -1,20 +1,23 @@
 # Bootstrap Handoff Prompt — Gnarly Nutmeg UE 5.8 + MCP
 
-Use this **after** Unreal Engine 5.8 is installed, the `GnarlyNutmegUE_MCP_Prototype`
-project exists in this folder, the MCP plugin is enabled, and Claude Code is connected.
+Paste this into a **freshly restarted Claude Code** session (in `C:\Users\chris\Unreal-Gnarly`)
+once the editor has been restarted with `AllToolsets` loaded and the MCP server is running.
 
-> The kit's `claude_bootstrap_prompt.md` is for the *first read* of the project.
-> This file is the *post-connection handoff* — paste it once MCP is live so Claude
-> verifies the connection and starts building one approved task at a time.
+> The kit's `claude_bootstrap_prompt.md` is for the *first read*. This file is the
+> *post-connection handoff* — it verifies the live MCP toolset surface and starts building
+> one approved task at a time via the Hybrid Python + MCP workflow.
 
 ---
 
-## How to use
+## Pre-flight (do these first, in order)
 
-1. Open Unreal Engine 5.8 with the `GnarlyNutmegUE_MCP_Prototype` project loaded.
-2. Confirm the MCP plugin is enabled and Claude Code shows Unreal MCP tools.
-3. Open `LVL_TestArena` (or the default level) and **save it**.
-4. Open Claude Code in `C:\Users\chris\Unreal-Gnarly`.
+1. In the editor (`GnarlyNutmegUE_MCP1`): confirm it restarted with **AllToolsets** enabled.
+2. Ensure the **MCP server is running** — Editor Prefs → *Model Context Protocol* → tick
+   **Auto Start Server**, or run console `ModelContextProtocol.StartServer`. Confirm log
+   `Starting MCP server on port 8000`.
+3. Save the current level.
+4. **Restart Claude Code** in `C:\Users\chris\Unreal-Gnarly` so it loads `.mcp.json`; approve
+   the `unreal` MCP server when prompted.
 5. Paste the prompt below.
 
 ---
@@ -23,44 +26,49 @@ project exists in this folder, the MCP plugin is enabled, and Claude Code is con
 
 ```text
 You are continuing the Gnarly Nutmeg Unreal Engine 5.8 + MCP prototype for Chris Campbell.
+Project: GnarlyNutmegUE_MCP1 (the .uproject is in that subfolder; repo/Claude root is the parent).
 
 Before doing anything, load context:
-1. Read CLAUDE.md (project guardrails, MVP scope, naming, MCP rules).
-2. Read Docs/NEXT_STEPS.md (the approved backlog — the next item is marked 👉).
-3. Read Docs/METHOD_unreal_mcp_game_dev.md (the build loop you must follow).
-4. Skim Docs/DEVLOG.md and Docs/MCP_NOTES.md for current state.
+1. Read CLAUDE.md (guardrails, MVP scope, naming, corrected MCP rules, Hybrid workflow).
+2. Read Docs/MCP_NOTES.md (the verified UE 5.8 MCP capability map — toolsets, no spawn tool).
+3. Read Docs/NEXT_STEPS.md (approved backlog — next item marked 👉).
+4. Skim Docs/DEVLOG.md and Docs/METHOD_unreal_mcp_game_dev.md.
 
-Then confirm the connection is real before touching anything:
-- List the available Unreal MCP tools you can actually see.
-- Report the open project name, the active level, and the UE version.
-- Do NOT assume tool names from the docs — verify against what is actually exposed.
+Verify the live connection before touching anything:
+- Call the MCP meta-tools: list_toolsets, then describe_toolset for EditorToolset.
+- Report which toolsets are now registered and the project name / active level / UE version.
+- Do NOT assume tool names from the docs — verify against what is actually exposed now that
+  AllToolsets is enabled.
 
-If MCP is connected, run ONLY this reversible smoke test (per Docs/MCP_NOTES.md):
-1. List the current level actors.
-2. Create one simple actor named MCP_Test_Cube at a visible location.
-3. Confirm it appears, then DELETE it.
-4. Log the result (pass/fail + which tools worked) in Docs/MCP_NOTES.md.
-Do not change any gameplay assets during the smoke test.
+Then run ONLY this revised read-only smoke test (per Docs/MCP_NOTES.md):
+1. EditorToolset GetVisibleActors / GetSelectedActors (read the level).
+2. GetCameraTransform, nudge via SetCameraTransform, then restore it (reversible).
+3. CaptureViewport (prove screenshot capture works — needed for the clip goal).
+4. StartPIE then StopPIE (prove we can drive play-in-editor).
+Log pass/fail + which tools worked in Docs/MCP_NOTES.md results table.
 
 Hard rules (from CLAUDE.md — do not violate):
-- Stay Blueprint-first. No C++ unless I explicitly approve it.
+- Blueprint-first for gameplay; build assets via Unreal Python editor scripting (Hybrid workflow).
+  No C++ unless I explicitly approve it.
+- MCP is for inspect / select / camera / PIE / screenshot / config — NOT spawning actors or
+  creating assets. Use Python (the `unreal` API) or the editor for world-building.
 - No FIFA / World Cup / official teams / real player likenesses / official logos or kits.
 - No multiplayer, monetization, accounts, leaderboards, stores, analytics, or online services.
-- Keep everything under Content/GnarlyNutmeg using the kit's naming conventions.
-- Ask me before any destructive action (delete/overwrite/rename/engine or packaging changes).
-- Make tiny, testable, reversible changes. Confirm git is clean and the level is saved
-  before any MCP mutation.
+- Keep game content under GnarlyNutmegUE_MCP1/Content/GnarlyNutmeg using the naming conventions.
+- Ask before destructive actions (delete/overwrite/rename/engine/packaging/plugins).
+- Tiny, testable, reversible changes. Confirm git is clean + level saved before any mutation.
 
-Working loop for every task (from Docs/METHOD_unreal_mcp_game_dev.md):
-pick the next 👉 task → propose the smallest plan → wait for my approval →
-implement (Blueprint in editor and/or one small MCP action) → tell me exactly how to
-test in PIE → after I confirm, save + commit + add a Docs/DEVLOG.md entry.
+Working loop (from Docs/METHOD_unreal_mcp_game_dev.md):
+pick the next 👉 task → propose the smallest plan → wait for my approval → implement
+(Python script and/or Blueprint and/or one MCP action) → tell me exactly how to test in PIE →
+after I confirm, save + commit + add a Docs/DEVLOG.md entry.
 
 After the smoke test passes, do NOT start building yet. Instead:
-- Propose the plan for the next 👉 task in Docs/NEXT_STEPS.md (currently the test arena:
-  turf floor, boundary walls, one goal, PlayerStart, ball spawn point, basic lighting,
-  saved as Content/GnarlyNutmeg/Maps/LVL_TestArena).
-- Break it into the smallest approvable steps and stop for my go-ahead.
+- Confirm the Python Editor Script Plugin is enabled (needed for the build path); if not, tell me.
+- Propose the plan for the next 👉 task (Phase 1 test arena: turf floor, boundary walls, one goal,
+  PlayerStart, ball spawn point, basic lighting; level saved as
+  GnarlyNutmegUE_MCP1/Content/GnarlyNutmeg/Maps/LVL_TestArena), broken into smallest approvable
+  steps, and stop for my go-ahead.
 
 Do not modify any assets until I approve the first task.
 ```
@@ -69,11 +77,10 @@ Do not modify any assets until I approve the first task.
 
 ## If the smoke test fails
 
-Tell Claude to stop and diagnose using `Docs/MCP_NOTES.md` + kit doc
-`13_troubleshooting_and_common_unreal_mcp_issues.md` (MCP plugin not visible, Claude
-can't see MCP tools, wrong project folder, editor needs restart). Do not let it
-proceed to building until the smoke test passes — the whole point is to prove the
-connection on a throwaway cube first.
+Stop and diagnose using `Docs/MCP_NOTES.md` + kit doc `13_troubleshooting_and_common_unreal_mcp_issues.md`
+(common causes: MCP server not started, editor not restarted after enabling AllToolsets, Claude Code
+not restarted to load `.mcp.json`, wrong project folder). Don't proceed to building until the
+read-only smoke test passes.
 
 ## The "stop overbuilding" redirect
 

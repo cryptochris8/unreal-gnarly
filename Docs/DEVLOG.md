@@ -20,6 +20,23 @@ Golden rule (from the kit): build the smallest fun playable soccer moment first.
 
 ## Entries
 
+### 2026-06-18 — MCP connected + capability mapped + workflow decided
+
+- **Task attempted:** Enable the Unreal MCP plugin, connect it, and learn what it can actually do.
+- **What worked:**
+  - `Unreal MCP` (`ModelContextProtocol`) plugin enabled; server started via `ModelContextProtocol.StartServer`.
+  - **Verified the live server** from the shell (`initialize` + `tools/list` + `call_tool`): HTTP MCP at `http://127.0.0.1:8000/mcp`, protocol `2025-06-18`, listening on 127.0.0.1:8000.
+  - Created `.mcp.json` registering server `unreal`.
+- **Key finding (reshapes the plan):** MCP tools are gated behind **toolset plugins** that are OFF by
+  default (only `AgentSkillToolset` was active). The capability toolsets (`EditorToolset`, Physics,
+  Niagara, UMG, GAS, …) ship as separate plugins. **No stock toolset spawns actors or creates assets** —
+  so world-building must use **Unreal Python scripting**, not MCP. Full map in `Docs/MCP_NOTES.md`.
+- **Decisions (Chris):** (1) enable **AllToolsets** (full suite) — added to `.uproject`; (2) build via
+  **Hybrid Python + MCP**. Updated CLAUDE.md, MCP_NOTES, NEXT_STEPS, METHOD, and BOOTSTRAP_HANDOFF_PROMPT
+  to match; revised the smoke test to read-only EditorToolset checks.
+- **Next best step:** Restart the editor (loads AllToolsets) → ensure MCP server running → restart Claude
+  Code (loads `.mcp.json`) → paste `Docs/BOOTSTRAP_HANDOFF_PROMPT.md` → re-map toolsets + run smoke test.
+
 ### 2026-06-18 — UE 5.8 installed, project created, scaffold reconciled
 
 - **Task attempted:** Get UE 5.8 installed and a real project created, then reconcile the pre-install scaffold around it.

@@ -12,11 +12,13 @@ Work **one step at a time** and get Chris's approval before moving on. Check ite
 - [x] Create UE 5.8 **Third Person Blueprint** project `GnarlyNutmegUE_MCP1` (Starter Content on, Raytracing off).
 - [x] Git repository initialized at repo root `C:\Users\chris\Unreal-Gnarly`.
 - [x] Scaffold reconciled: docs/CLAUDE.md/kit at repo root; project nested in `GnarlyNutmegUE_MCP1/`.
-- [x] Enable the official Unreal MCP plugin (Epic `ModelContextProtocol`). Endpoint `http://127.0.0.1:8000/mcp`.
-- [ ] 👉 **NEXT (Chris, in editor):** Start the MCP server — console `ModelContextProtocol.StartServer` (and/or tick *Auto Start Server* in Editor Prefs). Confirm log: `Starting MCP server on port 8000`.
+- [x] Enable the official Unreal MCP plugin (Epic `ModelContextProtocol`). Endpoint `http://127.0.0.1:8000/mcp`. MCP server verified live (initialize + tools/list OK).
+- [x] **Decisions made (2026-06-18):** enable **AllToolsets** (full experimental suite); build via **Hybrid Python + MCP**. `AllToolsets` added to `.uproject`.
+- [ ] 👉 **NEXT (Chris, in editor):** **Restart the editor** so `AllToolsets` loads. Then ensure the MCP server is running (tick *Auto Start Server* in Editor Prefs → Model Context Protocol, or re-run `ModelContextProtocol.StartServer`). Optional: confirm by checking `list_toolsets` now shows EditorToolset/PhysicsToolsets/etc.
 - [ ] **Restart Claude Code** in this folder so it loads `.mcp.json` and sees the `unreal` MCP tools.
-- [ ] Run the reversible `MCP_Test_Cube` smoke test (see `Docs/MCP_NOTES.md`).
-- [ ] Create folder structure under `GnarlyNutmegUE_MCP1/Content/GnarlyNutmeg` (in-editor / via MCP).
+- [ ] Run the **revised read-only smoke test** (EditorToolset: GetVisibleActors → camera get/set → CaptureViewport → Start/Stop PIE — see `Docs/MCP_NOTES.md`).
+- [ ] Enable **Python Editor Script Plugin** (for the hybrid world-building path) if not already on.
+- [ ] Create folder structure under `GnarlyNutmegUE_MCP1/Content/GnarlyNutmeg` (via Python / editor).
 
 ## Phase 1 — Arena
 - [ ] Create level `LVL_TestArena`.

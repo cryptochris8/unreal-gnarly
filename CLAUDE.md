@@ -14,7 +14,9 @@ Experimental **Unreal Engine 5.8 + MCP** arcade-soccer **vertical slice** of **G
 
 - UE **5.8.0 installed** (CL 55116800). VC++ runtime upgraded to **14.50.35719** (the missing redist caused install error `II-E1003` — now resolved; see `Docs/BUILD_NOTES.md`).
 - Project **created and open**: `GnarlyNutmegUE_MCP1` (Third Person, Blueprint, Starter Content on, Raytracing off). Default UE third-person content is present; **no Gnarly Nutmeg game assets exist yet**.
-- **Unreal MCP plugin ENABLED** (Epic `ModelContextProtocol`, Experimental). Streamable-HTTP server at **`http://127.0.0.1:8000/mcp`** (default port 8000, path `/mcp`). It does **not** auto-start — start via editor console `ModelContextProtocol.StartServer` or Editor Prefs → *Model Context Protocol* → *Auto Start Server*. Project `.mcp.json` registers it as server `unreal`; **restart Claude Code** to load it. Full details: `Docs/MCP_NOTES.md`.
+- **Unreal MCP plugin ENABLED** (Epic `ModelContextProtocol`, Experimental). Streamable-HTTP server at **`http://127.0.0.1:8000/mcp`** (port 8000, path `/mcp`). Does **not** auto-start — start via console `ModelContextProtocol.StartServer` or Editor Prefs → *Model Context Protocol* → *Auto Start Server*. Project `.mcp.json` registers it as server `unreal`; **restart Claude Code** to load it.
+- **`AllToolsets` enabled** in `.uproject` → exposes the full MCP toolset suite (EditorToolset, Physics, Niagara, UMG, GAS, …) after editor restart. **Key limitation:** stock toolsets have **no actor-spawn / asset-create tool** — MCP is for inspect / select / camera / **PIE** / **screenshot capture** / config, NOT world-building.
+- **Workflow = Hybrid Python + MCP** (decided 2026-06-18): build arena/ball/goal/assets with **Unreal Python editor scripting**; use **MCP** to inspect, run PIE, and capture clips. See `Docs/MCP_NOTES.md` for the full capability map.
 - A Roblox MCP server is present but is **unrelated** to this project — do not use it here.
 - Repo root = `C:\Users\chris\Unreal-Gnarly` (git here, CLAUDE.md + Docs + kit here). Treat all MCP setup as experimental/unstable; verify against current Epic docs.
 
@@ -97,16 +99,17 @@ Stay in Blueprints. Use placeholders (mannequin, sphere ball, cone defender, box
 
 Future C++ classes (note only, not now): `AGNPlayerCharacter`, `AGNSoccerBall`, `AGNGoalTrigger`, `UGNScoreComponent`, `UGNBallInteractionComponent`.
 
-## 11. MCP rules
+## 11. MCP rules (corrected for what UE 5.8 actually exposes)
 
-Use MCP only for **small, specific, reversible editor actions.**
+MCP = **inspection, navigation, PIE control, screenshot capture, and domain config** — **not** world-building.
 
-Good tasks: "Create a simple goal collision volume." / "Place four boundary walls around the test arena." / "List all Blueprints in Content/GnarlyNutmeg." / "Create a material instance for bright turf."
+**Good MCP tasks (supported by EditorToolset etc.):** "List/select/focus visible actors." / "Get or set the camera transform." / "Start/Stop PIE." / "Capture a viewport screenshot." / "Open the editor for asset X." / "Search CVars." / Physics/Niagara/UMG/GameplayTags config queries.
 
-Bad tasks: "Build the entire game." / "Make it AAA." / "Import everything and fix it." / "Create full multiplayer."
+**NOT available via stock MCP (use Python/editor instead):** spawning actors into a level, creating Blueprints/materials/levels, importing meshes. Do these with **Unreal Python editor scripting** (`unreal` API) or by hand in the editor.
 
+**Bad asks regardless:** "Build the entire game." / "Make it AAA." / "Create full multiplayer."
 **Never** via MCP: mass deletes, whole-project C++ conversion, huge imports, packaging.
-**Always before MCP ops:** project under Git + current level saved.
+**Always before any mutating op (MCP or Python):** project under Git + current level saved + small/reversible.
 
 ## 12. Definition of done
 
