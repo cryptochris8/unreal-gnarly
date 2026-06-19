@@ -44,3 +44,6 @@ Duplicated from `LVL_TestArena` (original preserved). Layout (UU, +X = toward go
   has no manager → full dribble behavior preserved.
 - Penalty spot (1350,0) is hardcoded in the manager's settle/reset check — update if the spot moves.
 - `ShootBall` gate = 300 cm (dist²<90000); player is 200 cm away → in range.
+- **`ActorTools.set_actor_transform` resets unspecified fields to identity** (despite the "don't change"
+  doc) — always pass full location+rotation+scale. This silently reset the ball scale 0.36→1.0 (looked
+  huge); fixed by re-setting scale 0.36. Ball size is on the level instance, not the BP.
