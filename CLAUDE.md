@@ -8,10 +8,13 @@ Experimental **Unreal Engine 5.8 + MCP** arcade-soccer **vertical slice** of **G
 
 ## 2. Golden rule
 
-**Build the full core arcade-soccer match in playable milestones, using the two proven prior games as the blueprint (`Docs/GAME_BLUEPRINT.md`). Keep it always playable; tune by playtest. Defer the live-service meta (§5). Don't over-build into broken breadth.**
+**PIVOT (2026-06-18): Build _Gnarly Nutmeg: Penalty Challenge_ first** — a focused, replayable penalty/trick-shot loop (aim → charge → strike → keeper → result → score/streak → quick reset), **reusing** the existing ball physics + charge-shot. Keep it always playable; tune by playtest. The full arcade match (below) is **deferred** behind the penalty game; the defender is **preserved** for a later Nutmeg Shot Challenge. Tracker: **`Docs/PENALTY_PIVOT_NOTES.md`**; kit: `gnarly-nutmeg-penalty-pivot-claude-kit/`.
+
+_(Prior golden rule, now deferred: build the full core arcade-soccer match in playable milestones from `Docs/GAME_BLUEPRINT.md`. Still the long-term north star — after the penalty game proves the feel.)_
 
 ## 3. Current state (honest, as of 2026-06-18)
 
+- **PIVOTED 2026-06-18 → penalty-first (`Gnarly Nutmeg: Penalty Challenge`).** See `Docs/PENALTY_PIVOT_NOTES.md`. Built `LVL_PenaltyChallenge` + `BP_PenaltyGameManager`; charge-strike + goal-detect + auto-reset is a playable repeated-shot loop. M1 (match loop) + partial M2 (defender chase/tackle/stun) were done before the pivot; the full match is now deferred. Next: aim, keeper v1, result/streak HUD.
 - UE **5.8.0 installed** (CL 55116800). VC++ runtime upgraded to **14.50.35719** (the missing redist caused install error `II-E1003` — now resolved; see `Docs/BUILD_NOTES.md`).
 - Project **created and open**: `GnarlyNutmegUE_MCP1` (Third Person, Blueprint, **Starter Content NOT installed** — only LevelPrototyping greybox + engine BasicShapes; no audio/VFX assets, Raytracing off). **Core assets now exist (M0 done):** `LVL_TestArena` (greybox pitch), `BP_SoccerBall` (physics + `ResetBall`), `BP_GN_PlayerCharacter` (controlled dribble + press-to-shoot). Playable: move → dribble → shoot. 9 commits.
 - **Unreal MCP plugin ENABLED** (Epic `ModelContextProtocol`, Experimental). Streamable-HTTP server at **`http://127.0.0.1:8000/mcp`** (port 8000, path `/mcp`). Does **not** auto-start — start via console `ModelContextProtocol.StartServer` or Editor Prefs → *Model Context Protocol* → *Auto Start Server*. Project `.mcp.json` registers it as server `unreal`; **restart Claude Code** to load it.
@@ -111,6 +114,7 @@ Open the project, press Play, and within **30 seconds**: move, dribble, nutmeg, 
 
 ## 13. Pointers
 
+- **PIVOT — penalty-first tracker: `Docs/PENALTY_PIVOT_NOTES.md`; kit: `gnarly-nutmeg-penalty-pivot-claude-kit/`. (Current focus.)**
 - **Game design + proven tuning (master reference): `Docs/GAME_BLUEPRINT.md`.**
 - **Proven prior games (design baseline, READ-ONLY — never modify):** Hytopia `C:\Users\chris\Hytopia-games\Gnarley` (TypeScript), Roblox `C:\Users\chris\Roblox-gnarly-nutmeg` (Luau).
 - Live backlog / milestones: **`Docs/NEXT_STEPS.md`**.

@@ -20,6 +20,26 @@ Golden rule (from the kit): build the smallest fun playable soccer moment first.
 
 ## Entries
 
+### 2026-06-18 (PIVOT) — Penalty Challenge: scene + manager + dribble gate (Increment A)
+
+- **Pivot decided (Chris):** build **Gnarly Nutmeg: Penalty Challenge** first (penalty/trick-shot loop),
+  reusing ball physics + charge-shot; full arcade match deferred; defender preserved for a later Nutmeg Shot
+  Challenge. Studied `gnarly-nutmeg-penalty-pivot-claude-kit/`; created `Docs/PENALTY_PIVOT_NOTES.md` (tracker).
+- **Checkpoint** committed before pivot (`c64dcb0`).
+- **`LVL_PenaltyChallenge`** (dup of LVL_TestArena, original preserved): ball → penalty spot (1350,0),
+  PlayerStart → 200 cm behind facing the goal, defender instance removed.
+- **Dribble gate:** `BP_GN_PlayerCharacter.bPenaltyMode` (default false) → `DribbleControl` early-outs so the
+  penalty ball stays on the spot. New `EnablePenaltyMode()` fn.
+- **`BP_PenaltyGameManager`** (new, `Blueprints/Gameplay`): BeginPlay enables penalty mode on the player;
+  Tick auto-resets the ball when it settles (>1 s slow + >80 cm off spot). Placed in the level (`SettleTimer` var).
+- **Reuse confirmed:** `ShootBall` gate = 300 cm (player is 200 cm from the ball → in range); goal detection +
+  `ScoreGoal` + HUD all carry over. Charge → strike → goal → score → reset is a playable loop.
+- **PIE smoke test:** compiles clean, runs with no runtime errors; scene verified (ball@1350 / player@1150 / goal@2450).
+- **v1 limits:** no L/R aim yet (straight shots — standing char doesn't rotate), no keeper, no result/streak UI.
+- **MCP notes:** level dup + actor reposition/remove via `SceneTools`/`ActorTools`; `CaptureViewport` needs ALL
+  optional params supplied explicitly and returns inline base64 (decode to a PNG file to view).
+- **Next:** Chris playtests shot FEEL (kit's #1 priority). Then Increment B = aim · C = keeper v1 · D = result/streak HUD.
+
 ### 2026-06-18 (M2) — Defender tackle/steal + player stun
 
 - **Defender (`BP_DefenderAI`):** new var `NextTackleTime`; new `TryTackle()` fn wired into `EventTick`
