@@ -20,6 +20,23 @@ Golden rule (from the kit): build the smallest fun playable soccer moment first.
 
 ## Entries
 
+### 2026-06-19 (Penalty C) — Realistic projectile shot + live trajectory guide
+
+- **Realistic shot:** `ShootBall` launches along the 3D aim (control rotation) × charge power, so aim-angle =
+  height, charge = speed, gravity = a real parabola (power + arc coupled). Added a **+18° launch loft bias**
+  so you aim *at* the goal, not the sky (pure look-direction needed steep sky-aim for an 11 m goal). Base lift 120.
+- **Power tuned down** to ~1800–3200 (was 3000–5000, then 2200–3800) after "too strong / launches over the bar".
+- **`DrawAimArc`** (live trajectory guide): while charging in penalty mode, draws the predicted parabola as
+  yellow `Rendering|Debug|DrawDebugLine` segments from the ball, using the **same launch math** as the shot so
+  it's truthful. Bends with aim, grows with charge. Driven from `DribbleControl`'s penalty branch (no EventGraph
+  rewiring; gated on `bIsCharging`) → new `DrawAimArc` fn.
+- **Playtested:** arc appears / bends with aim / grows with charge — confirmed great. Loft bias added to fix
+  the sky-aiming ergonomics (pending feel confirm).
+- **Notes:** guide is a pure parabola (ignores the ball's linear damping), so the real shot lands slightly
+  shorter/lower — errs safe. `int × float` works in the DSL draw loop. `PredictProjectilePath` exists but its
+  structs are clunky; manual kinematics was simpler. Loft bias (18°) + base lift (120) + power range are the tuning knobs.
+- **Next:** confirm loft feel; then keeper v1 / result + streak HUD.
+
 ### 2026-06-19 (Penalty B) — Aim via look direction
 
 - `ShootBall` now fires along the **control-rotation yaw** (where the camera/mouse points), not the fixed
