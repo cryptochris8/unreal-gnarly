@@ -20,6 +20,18 @@ Golden rule (from the kit): build the smallest fun playable soccer moment first.
 
 ## Entries
 
+### 2026-06-18 (M1) — Charge meter HUD (Canvas AHUD) — playtested ✅
+
+- **`BP_GN_HUD`** (Canvas `AHUD`): `EventReceiveDrawHUD` → `GetPlayerPawn` → cast `BP_GN_PlayerCharacter` →
+  `GetChargeFraction` → `DrawRect` background + green fill (width = frac×400) top-left. Set as
+  `BP_ThirdPersonGameMode.HUDClass` (engine auto-spawns it). **Playtested — bar fills on hold.**
+- **Player:** `bIsCharging` bool; `GetChargeFraction()` = clamp((now−ChargeStartTime)/1.5, 0, 1) while charging
+  else 0; `StartCharge` sets true, `ReleaseShot` false.
+- **Why Canvas AHUD (not UMG):** avoids overriding the player's inherited `BeginPlay`/input. Cross-object
+  HUD→player call works via `Class|BPGNPlayerCharacter|GetChargeFraction` (`:self` = casted pawn). Colors via
+  `Math|Color|MakeColor`. **DSL gotcha:** bool var `bIsCharging` → node name `GetIsCharging` (UE strips the `b`).
+- **Next:** on-screen score (GameMode `Score` + ball→`ScoreGoal` + HUD `DrawText`).
+
 ### 2026-06-18 (M1) — HUD widget scaffold started (charge meter pending)
 
 - Started `WBP_GN_HUD` (UserWidget + RootCanvas, compiled + saved) for the charge meter / score HUD.
