@@ -20,6 +20,16 @@ Golden rule (from the kit): build the smallest fun playable soccer moment first.
 
 ## Entries
 
+### 2026-06-18 (M2) — Defender AI (chase)
+
+- `BP_DefenderAI` (child of `BP_ThirdPersonCharacter` → inherits mannequin + movement): `autoPossessAI =
+  PlacedInWorldOrSpawned` (AIController drives it). `EventTick` finds the ball (`GetAllActorsOfClass`) and
+  `AddMovementInput` toward it (horizontal dir). Chases at default 500 (player sprints 750 to beat it).
+- Placed `GN_Defender` at (1300, 0) between midfield and the +X goal. "Tackle" for now = physics bump
+  (knocks the ball loose). Compiled + saved.
+- **Caveat:** looks identical to the player (same mannequin) — will tint it. **Next:** visual distinction +
+  proper tackle/steal + difficulty tiers + pass.
+
 ### 2026-06-18 (M1 DONE) — Match clock (HUD-derived)
 
 - HUD: added a **TIME** countdown = `floor(clamp(180 − GetGameTimeinSeconds, 0))`, drawn top-center.
