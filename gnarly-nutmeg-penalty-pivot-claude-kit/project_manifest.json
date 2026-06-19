@@ -1,0 +1,30 @@
+{
+  "project": "Gnarly Nutmeg Penalty Kick Pivot",
+  "created_for": "Chris Campbell",
+  "purpose": "Guide Claude Code to pivot existing Unreal Gnarly Nutmeg work into a penalty kick-first game loop.",
+  "existing_work_to_preserve": [
+    "ball physics",
+    "striking/shooting",
+    "defender system",
+    "existing maps/levels",
+    "input mappings"
+  ],
+  "new_primary_loop": [
+    "aim",
+    "charge power",
+    "strike ball",
+    "keeper reacts",
+    "goal/save/miss result",
+    "score/streak update",
+    "quick reset"
+  ],
+  "future_mode": "Nutmeg Shot Challenge using existing defender work",
+  "first_prompt": "claude_bootstrap_penalty_pivot_prompt.md",
+  "guardrails": [
+    "no restart unless necessary",
+    "no deletion without approval",
+    "no official FIFA/World Cup/team branding",
+    "Blueprint-first",
+    "no multiplayer/full match systems yet"
+  ]
+}
