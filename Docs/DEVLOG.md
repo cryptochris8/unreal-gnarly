@@ -20,6 +20,15 @@ Golden rule (from the kit): build the smallest fun playable soccer moment first.
 
 ## Entries
 
+### 2026-06-18 (M1 DONE) — Match clock (HUD-derived)
+
+- HUD: added a **TIME** countdown = `floor(clamp(180 − GetGameTimeinSeconds, 0))`, drawn top-center.
+  Derived from game time — **no GameMode ticking/timer needed** (elegant: clock = duration − world time).
+  End-of-match behavior (whistle, freeze) deferred to presentation.
+- **M1 match loop complete (solo):** movement + sprint + stamina, controlled dribble, hold-charge shot,
+  goal scoring, HUD (clock + charge meter + stamina bar + live score). All via MCP.
+- **Pass moved to M2** (needs AI teammates to target). **Next: M2 — defender AI (chase + tackle) + difficulty.**
+
 ### 2026-06-18 (M1) — Stamina (drain/regen/gassed) + HUD bar
 
 - `BP_GN_PlayerCharacter`: `Stamina` (float, default 100 via CDO) + `bIsSprinting`. `StaminaTick`
