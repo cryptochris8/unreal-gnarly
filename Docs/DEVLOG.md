@@ -20,6 +20,13 @@ Golden rule (from the kit): build the smallest fun playable soccer moment first.
 
 ## Entries
 
+### 2026-06-18 (M1) — Sprint (Left Shift)
+
+- `BP_GN_PlayerCharacter`: `StartSprint` (`SetMaxWalkSpeed` 750 via `GetCharacterMovement`) / `StopSprint`
+  (500), wired to a `Input|KeyboardEvents|LeftShift` legacy event (Pressed→Start, Released→Stop) via the
+  low-level node API. Walk 500 / sprint 750 (1.5×, the proven games' ratio). Compiled.
+- **Next:** stamina (drain/regen + gassed slowdown + HUD stamina bar).
+
 ### 2026-06-18 (M1) — On-screen score (GameMode + HUD) — playtested ✅
 
 - **GameMode** (`BP_ThirdPersonGameMode`): `Score` (int) + `ScoreGoal()` (Score++).
