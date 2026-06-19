@@ -20,6 +20,16 @@ Golden rule (from the kit): build the smallest fun playable soccer moment first.
 
 ## Entries
 
+### 2026-06-18 (M1) — On-screen score (GameMode + HUD) — playtested ✅
+
+- **GameMode** (`BP_ThirdPersonGameMode`): `Score` (int) + `ScoreGoal()` (Score++).
+- **Ball** goal branch now: `ResetBall` + `GetGameMode` → cast `BP_ThirdPersonGameMode` → `ScoreGoal`
+  (replaced the debug "GOAL!" print). Reset first because a cast terminates the exec flow.
+- **HUD** (`BP_GN_HUD`) `DrawHUD`: added a `GOALS` label + the count via `GetGameMode` → cast → `GetScore`
+  → `Utilities|String|ToString(Integer)` → `DrawText`. **Playtested — counter increments on goals.**
+- **Visible M1 HUD done** (charge meter + live score). Cross-object reads work via `Class|<BP>|...` accessors.
+- **Remaining M1:** sprint/stamina, pass, match clock.
+
 ### 2026-06-18 (M1) — Charge meter HUD (Canvas AHUD) — playtested ✅
 
 - **`BP_GN_HUD`** (Canvas `AHUD`): `EventReceiveDrawHUD` → `GetPlayerPawn` → cast `BP_GN_PlayerCharacter` →
