@@ -20,6 +20,15 @@ Golden rule (from the kit): build the smallest fun playable soccer moment first.
 
 ## Entries
 
+### 2026-06-18 (M2) — Defender tinted red (MI_DefenderRed)
+
+- `MI_DefenderRed` (MaterialInstanceConstant from `M_FlatCol`, Base Color red) assigned to `BP_DefenderAI`'s
+  `CharacterMesh0` override material 0 → defender visually distinct from the player.
+- Caveat: if `M_FlatCol` lacks "used with skeletal mesh", the defender may show the default material (still
+  distinct) — confirm in PIE; swap to a mannequin-based red MI if needed.
+- Confirmed AI behavior good: chases the ball; when you dribble, it pressures you (the ball's at your feet).
+- **Next:** real tackle/steal + difficulty tiers + expand to a lineup + pass.
+
 ### 2026-06-18 (M2) — Defender AI (chase)
 
 - `BP_DefenderAI` (child of `BP_ThirdPersonCharacter` → inherits mannequin + movement): `autoPossessAI =
