@@ -20,6 +20,31 @@ Golden rule (from the kit): build the smallest fun playable soccer moment first.
 
 ## Entries
 
+### 2026-06-18 (M2) — Defender tackle/steal + player stun
+
+- **Defender (`BP_DefenderAI`):** new var `NextTackleTime`; new `TryTackle()` fn wired into `EventTick`
+  after the chase. Logic: if off-cooldown AND defender ≤200 cm of the ball AND the player is also ≤200 cm
+  of the ball (i.e. dribbling it) → poke the ball **~1100 cm/s opposite the player's facing + 350 up**,
+  call the player's `Stun(1.5)`, set a **2 s cooldown**, print "TACKLE!". Cross-object call =
+  `Class|BPGNPlayerCharacter|Stun` (`:self` = player ref from `GetAllActorsOfClass`).
+- **Player (`BP_GN_PlayerCharacter`):** new vars `bIsStunned` + `StunUntil`; new `Stun(Duration)` fn
+  (set flag + `StunUntil = now + Duration`). `DribbleControl` now wrapped in `if (not stunned)` so a
+  knocked-away ball isn't re-claimed during the stun. `StaminaTick` freezes `MaxWalkSpeed = 0` while
+  stunned and restores (sprint?750:500) + clears the flag when `StunUntil` elapses.
+- **PIE smoke test ✅:** "TACKLE!" fires on a ~2 s cadence (cooldown holds), **zero runtime errors**, the
+  cross-object Stun call is clean. (Player spawns near the center ball, so the chasing defender reaches it
+  and tackles the stationary player repeatedly — good automated proof. Real *feel* playtest is Chris's.)
+- **MCP/DSL gotchas learned (important):** `read_graph_dsl` output is **lossy for write-back** — it emits
+  `Utilities|Array|ForEachLoop` *as an expression* (a control-flow node → "unreachable code after branch"
+  on write) and `(bind v <literal>)` (can't bind a var to a bare literal). Fix = rewrite those bodies
+  cleanly (inline literals; compute per-element in the loop). Bool var accessors: the **writer** wants the
+  canonical b-stripped `Variables|Default|GetIsX`/`SetIsX`, NOT the reader's `|GetbIsX`. `AddMovementInput`
+  needs **keyword args** (`:WorldDirection`/`:ScaleValue`) or the vector binds into the `self` pin.
+- **"TACKLE!" is a debug print** (useful feedback for now) — replace with proper juice in M4.
+- **Next:** tune tackle feel with Chris (range / knock strength / stun length; maybe gate on facing); then
+  expand to the 6-role AI table + difficulty tiers; pass. *(Player-side tackle deferred — only matters once
+  the defender can carry the ball.)*
+
 ### 2026-06-18 (M2) — Defender tinted red (MI_DefenderRed)
 
 - `MI_DefenderRed` (MaterialInstanceConstant from `M_FlatCol`, Base Color red) assigned to `BP_DefenderAI`'s

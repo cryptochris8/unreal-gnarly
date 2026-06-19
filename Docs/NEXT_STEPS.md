@@ -32,8 +32,8 @@ milestone boundaries (not every tweak). Refine by playtest.
 - → *Playable: dribble, pass, charge-shoot, SCORE, see score+clock, reset.*
 
 ## M2 — Opponents & strategy
-- [ ] `BP_DefenderAI`: one defender (chase + tackle) first.
-- [ ] Tackle/steal mechanic (range ~200 cm, knockback, stun 1.5 s, cooldown).
+- [x] `BP_DefenderAI`: one defender (chase + tackle). *(Chase done; tackle/steal done — playtest the feel.)*
+- [x] **Tackle/steal** — defender within ~200 cm of the ball + player also dribbling it → pokes ball ~1100 cm/s off the player's facing + stuns player **1.5 s** (frozen, can't re-claim), **2 s cooldown**. *(Player-side tackle deferred until the defender can carry the ball.)*
 - [ ] Expand to 6-role AI table (GK / L+R back / 2 mids / striker): formation, pursuit distance, discipline, repulsion, possession state machine.
 - [ ] Difficulty tiers (AMATEUR→… scaling reaction/speed/accuracy/keeper reach); start AMATEUR.
 - → *Playable: beat a defender to score; difficulty scales.*
