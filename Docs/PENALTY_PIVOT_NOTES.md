@@ -30,9 +30,15 @@ Duplicated from `LVL_TestArena` (original preserved). Layout (UU, +X = toward go
 - Charge → strike → goal-detect → score → reset = **playable repeated-shot loop**.
 - PIE smoke test: compiles clean, no runtime errors; scene placement verified.
 
+## Done — Increment B (2026-06-19)
+- ✅ **Aim via look direction:** `ShootBall` fires along the control-rotation yaw (where the camera/mouse
+  points) instead of the fixed actor forward. Aim **L/C/R with the mouse**; the standing character doesn't
+  rotate. Kept the +400 lift. **Playtested perfect.** Still horizontal-only (no high/low aim; no reticle).
+
 ## Next increments
-- **B — Aim:** shots currently go straight +X (standing character doesn't rotate). Add L/R aim
-  (camera-forward, or A/D angle, or an aim reticle). #1 after shot-feel is confirmed.
+- **C — Keeper v1:** `BP_Goalkeeper` at goal center; on a struck shot pick L/C/R + dive; save = ball overlaps
+  keeper (deflect → no goal). The thing to beat with the now-working aim. *(Optional alongside: an aim reticle
+  + high/low aim.)*
 - **C — Keeper v1:** `BP_Goalkeeper` — idle center, on strike pick L/C/R + dive, save = ball overlaps save zone.
 - **D — Result + HUD:** detect GOAL / SAVE / MISS (wide/high), streak counter, `WBP_PenaltyHUD`
   (score, streak, power, result text GOAL/SAVED/MISS/GNARLY).

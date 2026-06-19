@@ -20,6 +20,22 @@ Golden rule (from the kit): build the smallest fun playable soccer moment first.
 
 ## Entries
 
+### 2026-06-19 (Penalty B) — Aim via look direction
+
+- `ShootBall` now fires along the **control-rotation yaw** (where the camera/mouse points), not the fixed
+  actor forward. Aim **L/C/R with the mouse**; the standing character doesn't rotate. Kept the +400 lift.
+- DSL: `aimYaw = .yaw (Pawn|GetControlRotation :self (Pawn|GetController))` → `MakeRotator(0,yaw,0)` →
+  `Math|Vector|GetForwardVector` → impulse `(aimFwd.x*power, aimFwd.y*power, 400)`.
+- **Gotcha:** `GetControlRotation` resolves to the **Controller** overload → pass the controller via
+  `Pawn|GetController` as the target, not self (self=pawn fails to compile).
+- **Playtested: perfect** — shot goes exactly where the player looks, left through right.
+- Horizontal-only for now (no high/low aim, no reticle). **Next:** keeper v1.
+
+### 2026-06-18 (Ball fix) — Penalty ball scale restored to 0.36
+
+- Repositioning the ball with a partial `set_actor_transform` reset its scale to 1.0 (~100 cm, looked huge).
+  Restored to 0.36 (~36 cm). Always pass the full transform (location+rotation+scale).
+
 ### 2026-06-18 (PIVOT) — Penalty Challenge: scene + manager + dribble gate (Increment A)
 
 - **Pivot decided (Chris):** build **Gnarly Nutmeg: Penalty Challenge** first (penalty/trick-shot loop),
