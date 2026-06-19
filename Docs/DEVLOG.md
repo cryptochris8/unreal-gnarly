@@ -20,6 +20,15 @@ Golden rule (from the kit): build the smallest fun playable soccer moment first.
 
 ## Entries
 
+### 2026-06-18 (M1) — Stamina (drain/regen/gassed) + HUD bar
+
+- `BP_GN_PlayerCharacter`: `Stamina` (float, default 100 via CDO) + `bIsSprinting`. `StaminaTick`
+  (chained Tick → DribbleControl → StaminaTick): drains 25/s while sprinting, regens 15/s otherwise,
+  clamps 0–100; at 0 forces walk (gassed) + clears the flag. `StartSprint` now gated on Stamina > 5.
+  Removed the redundant `GetStamina` fn (HUD reads the var accessor `Class|BPGNPlayerCharacter|GetStamina`).
+- HUD: yellow **stamina bar** (width = Stamina×4) under the charge meter. Compiled.
+- **Next:** pass.
+
 ### 2026-06-18 (M1) — Sprint (Left Shift)
 
 - `BP_GN_PlayerCharacter`: `StartSprint` (`SetMaxWalkSpeed` 750 via `GetCharacterMovement`) / `StopSprint`

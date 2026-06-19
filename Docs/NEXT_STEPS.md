@@ -23,7 +23,7 @@ milestone boundaries (not every tweak). Refine by playtest.
 ## M1 — Full open-play match loop 👉 NEXT
 - [ ] **Ball tune:** diameter ~50 cm, linear damping ~0.25 (more roll), friction 0.4 / restitution 0.5.
 - [ ] **Dribble upgrade:** gain ~10, sprint knock-on (+~60 cm lead when sprinting), leash release (~350 cm), claim-speed gate.
-- [ ] 👉 **Sprint + stamina:** sprint 750 cm/s (1.5×), stamina 0–100 (drain/regen), gassed slowdown.
+- [x] **Sprint + stamina** — Left Shift sprint 750 (1.5×); Stamina 100, drain 25/s / regen 15/s, gassed→walk; HUD stamina bar. *(Playtest the feel.)*
 - [x] **Hold-to-charge shot** — LMB hold scales power (tap ≈3000 → 1.5 s hold ≈5000 cm/s) + arc; near-ball gate. *(Distance shaping / aim-assist / overcharge = later polish.)*
 - [ ] **Pass:** power-by-distance, ~10% arc, lead the receiver, auto-pick best teammate.
 - [x] **Goal scoring** — point-in-box on ball Tick at the +X goal → "GOAL!" + `ResetBall`. *(Real score # + celebration come with the HUD.)*
